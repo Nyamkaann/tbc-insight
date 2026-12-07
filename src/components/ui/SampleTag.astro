@@ -1,0 +1,29 @@
+---
+/**
+ * Хувьцааны ханш жишээ өгөгдөл гэдгийг гарчгийн хажууд жижиг, саарал шошгоор илэрхийлнэ (шар баннерын оронд).
+ * Дэлгэрэнгүй тайлбар нь title дээр болон "Тухай" хуудсанд.
+ */
+import { url } from '@/lib/url';
+interface Props {
+  label?: string;
+  class?: string;
+}
+const { label = 'Ханш: жишээ өгөгдөл', class: className } = Astro.props;
+const detail =
+  'Хувьцаа тус бүрийн ханш болон түүнээс тооцдог P/E, P/B, ногдол ашгийн өгөөж, backtest жишээ өгөгдөл (MSE автомат хандалтыг хааж байгаа). ' +
+  'TOP-20 индекс, арилжааны дүн, зах зээлийн үнэлгээ, санхүүгийн тайлан, ногдол ашиг, макро үзүүлэлт бодит.';
+---
+
+<a
+  href={`${url('/about')}#sources`}
+  title={detail}
+  data-sample-tag
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-0.5 text-xs text-fg-muted transition-colors hover:border-border-strong hover:text-fg',
+    className,
+  ]}
+>
+  <span aria-hidden="true" class="size-1.5 rounded-full bg-fg-muted/60"></span>
+  {label}
+  <span class="sr-only">. {detail}</span>
+</a>

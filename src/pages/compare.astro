@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import SampleBanner from '@/components/ui/SampleBanner.astro';
+import SampleTag from '@/components/ui/SampleTag.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
 import Badge from '@/components/ui/Badge.astro';
 import CompareDashboard from '@/components/compare/CompareDashboard';
@@ -50,7 +50,11 @@ const sources = [
   description="2–5 хувьцааг олон жилийн үзүүлэлтээр зэрэгцүүлж харьцуулах."
 >
   <div class="space-y-6">
-    {metrics?.sample && <SampleBanner />}
+    {metrics?.sample && (
+      <div class="flex justify-end">
+        <SampleTag label="Ханш, P/E, P/B: жишээ өгөгдөл" />
+      </div>
+    )}
     {data && data.companies.length ? (
       <CompareDashboard client:load data={data} basePath={basePath} />
     ) : (

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
-import SampleBanner from '@/components/ui/SampleBanner.astro';
+import SampleTag from '@/components/ui/SampleTag.astro';
 import PortfolioBuilder, { type ProfileOption } from '@/components/portfolio/PortfolioBuilder';
 import CompareChart from '@/components/charts/CompareChart';
 import { loadBacktest, loadScores } from '@/lib/data/load';
@@ -50,7 +50,11 @@ const statRows = bt
   description="Эрсдэлийн профайлд тохирсон, factor оноонд суурилсан загвар багц."
 >
   <div class="space-y-6">
-    {scores?.sample && <SampleBanner what="Багцад ашигласан ханш, backtest" />}
+    {scores?.sample && (
+      <div class="flex justify-end">
+        <SampleTag label="Ханш, backtest: жишээ өгөгдөл" />
+      </div>
+    )}
 
     <details class="group rounded-xl border border-warn bg-warn-soft px-3 py-2.5 text-sm text-warn">
       <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold">

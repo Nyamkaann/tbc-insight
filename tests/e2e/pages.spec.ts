@@ -45,10 +45,10 @@ test.describe('нийтлэг', () => {
   });
 });
 
-test('нүүр: бодит макро болон жишээ өгөгдлийн баннер', async ({ page }) => {
+test('нүүр: бодит макро болон жишээ өгөгдлийн шошго', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByText('Бодит өгөгдөл')).toBeVisible();
-  await expect(page.getByRole('note').filter({ hasText: 'Жишээ өгөгдөл' })).toBeVisible();
+  await expect(page.locator('[data-sample-tag]')).toHaveText(/жишээ өгөгдөл/);
   await expect(page.getByText('Бодлогын хүү').first()).toBeVisible();
   // ханш жишээ үед ханшийн хөдөлгөөнийг mse.mn-ийн бодит мэдээнээс харуулна
   const movers = page.locator('section[aria-labelledby="movers-title"]');
@@ -56,15 +56,14 @@ test('нүүр: бодит макро болон жишээ өгөгдлийн �
   await expect(movers.getByRole('link', { name: 'mse.mn арилжааны мэдээ' })).toBeVisible();
 });
 
-test('жишээ өгөгдлийн баннер: дэлгэрэнгүй нээгдэж, хаавал санагдана', async ({ page }) => {
+test('жишээ өгөгдлийн шошго: тайлбар руу хөтөлнө, шар баннер байхгүй', async ({ page }) => {
   await page.goto('/stocks/APU');
-  const banner = page.getByRole('note').filter({ hasText: 'Жишээ өгөгдөл' });
-  await banner.getByText('Дэлгэрэнгүй', { exact: true }).click();
-  await expect(banner.getByText(/Бусад нь бодит: TOP-20 индекс/)).toBeVisible();
-  await banner.getByRole('button', { name: /анхааруулгыг хаах/ }).click();
-  await expect(banner).toHaveCount(0);
-  await page.goto('/compare');
-  await expect(page.getByRole('note').filter({ hasText: 'Жишээ өгөгдөл' })).toHaveCount(0);
+  await expect(page.getByRole('note')).toHaveCount(0);
+  const tag = page.locator('[data-sample-tag]');
+  await expect(tag).toContainText('Ханш');
+  await expect(tag).toHaveAttribute('title', /TOP-20 индекс/);
+  await tag.click();
+  await expect(page).toHaveURL(/\/about\/?#sources/);
 });
 
 test('хувьцааны хуудас: chart, tooltip-д томьёо', async ({ page }) => {

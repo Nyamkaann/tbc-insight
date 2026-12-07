@@ -4,7 +4,7 @@ import DashCard from '@/components/ui/DashCard.astro';
 import KpiCard from '@/components/ui/KpiCard.astro';
 import Badge from '@/components/ui/Badge.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
-import SampleBanner from '@/components/ui/SampleBanner.astro';
+import SampleTag from '@/components/ui/SampleTag.astro';
 import BarTrend from '@/components/charts/BarTrend.astro';
 import FactorRadar from '@/components/charts/FactorRadar.astro';
 import PriceChart, { encodeBars, type CompactBar } from '@/components/charts/PriceChart';
@@ -71,7 +71,8 @@ const bars: CompactBar[] = (prices?.bars ?? []).map((b) => [b.d, b.o, b.h, b.l, 
 const isSample = prices?.sample === true || fin?.sample === true;
 const sampleWhat = [prices?.sample && 'ханш', fin?.sample && 'санхүүгийн тайлан']
   .filter(Boolean)
-  .join(', ');
+  .join(', ')
+  .replace(/^./, (c) => c.toUpperCase());
 const staleReport = row?.basis.publishedAt
   ? isOlderThanMonths(row.basis.publishedAt, STALE_REPORT_MONTHS)
   : false;
@@ -150,8 +151,6 @@ const tradingStats = row
   description={`${security.name} (${ticker}) хувьцааны ханш, санхүүгийн үзүүлэлт, ногдол ашиг.`}
 >
   <div class="space-y-6">
-    {isSample && <SampleBanner what={`Энэ хувьцааны ${sampleWhat}`} />}
-
     <header class="space-y-3">
       <nav aria-label="Замын мөр" class="text-sm text-fg-muted">
         <a href={url('/compare')} class="hover:text-fg">
@@ -167,6 +166,7 @@ const tradingStats = row
             {row.sector}
           </Badge>
         )}
+        {isSample && <SampleTag label={`${sampleWhat}: жишээ өгөгдөл`} />}
         {row?.illiquid && (
           <Badge
             tone="warn"

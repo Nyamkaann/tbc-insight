@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import KpiCard from '@/components/ui/KpiCard.astro';
 import Ticker from '@/components/ui/Ticker.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
-import SampleBanner from '@/components/ui/SampleBanner.astro';
+import SampleTag from '@/components/ui/SampleTag.astro';
 import LiveMovers from '@/components/market/LiveMovers';
 import ReportMovers from '@/components/market/ReportMovers.astro';
 import MarketStatus from '@/components/market/MarketStatus';
@@ -148,18 +148,16 @@ const tickerItems = q.map((x) => ({
   changePct: x.changePct ?? 0,
 }));
 const sample = quotes?.sample || top20?.sample;
-const sampleWhat = top20?.sample ? 'Хувьцааны ханш, индекс' : undefined;
 ---
 
 <BaseLayout title="Зах зээлийн тойм">
   <Ticker slot="ticker" items={tickerItems} />
 
   <div class="space-y-6">
-    {sample && <SampleBanner what={sampleWhat} />}
-
     <header class="flex flex-wrap items-center gap-3">
       <h1 class="mr-2 text-2xl font-bold tracking-tight">Зах зээлийн тойм</h1>
       <MarketStatus client:load />
+      {sample && <SampleTag />}
       <a
         href={url('/compare')}
         class="ml-auto basis-full text-right text-sm font-semibold text-accent hover:underline sm:basis-auto"
