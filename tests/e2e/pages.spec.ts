@@ -50,7 +50,10 @@ test('нүүр: бодит макро болон жишээ өгөгдлийн �
   await expect(page.getByText('Бодит өгөгдөл')).toBeVisible();
   await expect(page.getByRole('note').filter({ hasText: 'Жишээ өгөгдөл' })).toBeVisible();
   await expect(page.getByText('Бодлогын хүү').first()).toBeVisible();
-  await expect(page.getByText(/Сүүлд шинэчлэгдсэн/)).toBeVisible();
+  // ханш жишээ үед ханшийн хөдөлгөөнийг mse.mn-ийн бодит мэдээнээс харуулна
+  const movers = page.locator('section[aria-labelledby="movers-title"]');
+  await expect(movers.getByText('Хамгийн их өссөн')).toBeVisible();
+  await expect(movers.getByRole('link', { name: 'mse.mn арилжааны мэдээ' })).toBeVisible();
 });
 
 test('жишээ өгөгдлийн баннер: дэлгэрэнгүй нээгдэж, хаавал санагдана', async ({ page }) => {

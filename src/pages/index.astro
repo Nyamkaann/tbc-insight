@@ -5,6 +5,7 @@ import Ticker from '@/components/ui/Ticker.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
 import SampleBanner from '@/components/ui/SampleBanner.astro';
 import LiveMovers from '@/components/market/LiveMovers';
+import ReportMovers from '@/components/market/ReportMovers.astro';
 import MarketStatus from '@/components/market/MarketStatus';
 import IndexChart from '@/components/charts/svg/IndexChart';
 import {
@@ -241,7 +242,9 @@ const sampleWhat = top20?.sample ? 'Хувьцааны ханш, индекс' :
             Ханшийн хөдөлгөөн
           </h2>
         </div>
-        {quotes ? (
+        {quotes?.sample && lastDay && lastDay.gainers.length + lastDay.losers.length > 0 ? (
+          <ReportMovers day={lastDay} names={names} />
+        ) : quotes ? (
           <LiveMovers
             client:visible
             initial={quotes}

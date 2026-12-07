@@ -1,0 +1,70 @@
+---
+/**
+ * mse.mn-ийн өдрийн арилжааны мэдээнд гарсан хамгийн их өссөн/буурсан хувьцаанууд (бодит).
+ * Хувьцааны ханш жишээ өгөгдөл байх үед LiveMovers-ийн оронд харуулна.
+ */
+import type { MarketDay } from '@/lib/data/schemas';
+import { arrow, direction, formatPercent } from '@/lib/format';
+import { url } from '@/lib/url';
+
+interface Props {
+  day: MarketDay;
+  names: Record<string, string>;
+}
+const { day, names } = Astro.props;
+const groups = [
+  { title: 'Хамгийн их өссөн', list: day.gainers },
+  { title: 'Хамгийн их буурсан', list: day.losers },
+].filter((g) => g.list.length > 0);
+const [, m, d] = day.date.split('-');
+---
+
+<div class="space-y-3">
+  <div class="space-y-4">
+    {groups.map((g) => (
+      <div class="min-w-0">
+        <h3 class="lbl mb-1">{g.title}</h3>
+        <ul class="divide-y divide-border">
+          {g.list.map((x) => {
+            const dir = direction(x.changePct);
+            const color = dir === 'up' ? 'text-up' : dir === 'down' ? 'text-down' : 'text-fg-muted';
+            const inner = (
+              <>
+                <span class="w-14 font-semibold">{x.ticker}</span>
+                <span class="min-w-0 flex-1 truncate text-sm text-fg-muted">
+                  {names[x.ticker] ?? ''}
+                </span>
+                <span class={`num w-20 text-right text-sm font-medium ${color}`}>
+                  <span aria-hidden="true" class="text-[0.7em]">
+                    {arrow(dir)}
+                  </span>{' '}
+                  {formatPercent(x.changePct, { signed: true })}
+                </span>
+              </>
+            );
+            return (
+              <li>
+                {names[x.ticker] ? (
+                  <a
+                    href={url(`/stocks/${x.ticker}`)}
+                    class="flex items-center gap-3 rounded-lg px-1 py-2.5 hover:bg-surface-hover"
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  <div class="flex items-center gap-3 px-1 py-2.5">{inner}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <p class="text-xs text-fg-muted">
+    Арилжаа: {Number(m)}-р сарын {Number(d)} ·{' '}
+    <a class="underline underline-offset-2" href={day.sourceUrl} rel="noopener" target="_blank">
+      mse.mn арилжааны мэдээ
+    </a>
+  </p>
+</div>
