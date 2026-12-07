@@ -1,11 +1,11 @@
 /*
  * TBC Insight design tokens: тэгш (flat), нягт "data terminal" загвар.
- * Өнгөний суурь: bg #0f1216 / panel #161b21 / panel2 #1c232b / line #2a333d (бараан),
- *                bg #f5f7fa / panel #fff / panel2 #f0f3f7 / line #dde3ea (цайвар).
+ * Брэндийн өнгө = логоны уулын цэнхэр (#1565c8 → #0b3f8c). Саарал өнгө бүр бага зэрэг navy туяатай.
+ * Өнгөний суурь: bg #0b0f15 / panel #121821 / panel2 #18212d / line #243041 (бараан),
+ *                bg #f3f5f8 / panel #fff / panel2 #eef2f6 / line #dfe5ed (цайвар).
  * <html data-theme="light|dark">. Хэрэглэгч сонгоогүй бол prefers-color-scheme-ийг дагана.
- * Текстийн өнгө бүр panel болон panel2 дээр WCAG AA (≥4.5:1)-д хүрнэ.
+ * Текстийн өнгө бүр bg, panel, panel2 дээр WCAG AA (≥4.5:1)-д хүрнэ (тоог мөр бүрт бичив).
  */
-
 :root {
   --brand-300: #9cc3f2;
   --brand-400: #5b9be6;
@@ -21,79 +21,79 @@
 :root[data-theme='light'] {
   color-scheme: light;
 
-  --bg: #f5f7fa;
+  --bg: #f3f5f8;
 
-  --fg: #16202b;
-  --fg-muted: #5d6b7a; /* panel дээр 5.4:1 */
-  --fg-subtle: #6b7785;
+  --fg: #0f1b2d; /* panel 17.3:1 */
+  --fg-muted: #55637a; /* panel 6.1 · panel2 5.4 · bg 5.6 */
+  --fg-subtle: #55637a;
 
   --surface: #ffffff; /* panel */
-  --surface-hover: #f0f3f7;
-  --surface-strong: #f0f3f7; /* panel2 */
+  --surface-hover: #f5f7fa;
+  --surface-strong: #eef2f6; /* panel2 */
   --overlay: #ffffff;
   --surface-solid: #ffffff;
   --overlay-solid: #ffffff;
-  --border: #dde3ea; /* line */
-  --border-strong: #c5cfda;
+  --border: #dfe5ed; /* line */
+  --border-strong: #c7d0dc;
   --highlight: none;
   --shadow: none;
-  --shadow-lg: 0 12px 32px rgb(22 32 43 / 0.14);
+  --shadow-lg: 0 12px 32px rgb(15 27 45 / 0.14);
 
-  --accent: #1f6fd1; /* 4.9:1 */
-  --accent-strong: #1559ad;
-  --accent-fg: #ffffff;
-  --accent-soft: rgb(31 111 209 / 0.1);
-  --up: #0d6e3e;
-  --up-soft: rgb(23 138 79 / 0.12);
-  --down: #b42f2f;
-  --down-soft: rgb(201 58 58 / 0.1);
-  --warn: #7d5400; /* #b7860d текстэд хэт цайвар; warn-soft давхар дэвсгэр дээр ч ≥5:1 */
-  --warn-soft: rgb(183 134 13 / 0.14);
-  --focus: #1f6fd1;
-  --skeleton: rgb(22 32 43 / 0.07);
-  --series-1: #1f6fd1;
-  --series-2: #16202b;
-  --series-3: #4ea1ff;
-  --series-4: #12804a;
+  --accent: #1458b8; /* 6.7:1, логоны цэнхэр */
+  --accent-strong: #0c4596; /* 9.1:1 */
+  --accent-fg: #ffffff; /* accent дээр 6.7:1 */
+  --accent-soft: rgb(20 88 184 / 0.09);
+  --up: #0a7343; /* 5.9:1 */
+  --up-soft: rgb(10 115 67 / 0.11);
+  --down: #c02f36; /* 5.7:1 */
+  --down-soft: rgb(192 47 54 / 0.1);
+  --warn: #7a5200; /* warn-soft дээр 5.6:1 */
+  --warn-soft: rgb(196 138 14 / 0.14);
+  --focus: #1458b8;
+  --skeleton: rgb(15 27 45 / 0.07);
+  --series-1: #1458b8;
+  --series-2: #0f1b2d;
+  --series-3: #5fa8ff;
+  --series-4: #0a7343;
   --series-5: #b86a14;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: #0f1216;
+  --bg: #0b0f15;
 
-  --fg: #e7ecf1;
-  --fg-muted: #8b97a5; /* panel дээр 6:1 */
-  --fg-subtle: #75818f;
+  --fg: #e6ebf2; /* panel 14.9:1 */
+  --fg-muted: #8f9cb0; /* panel 6.4 · panel2 5.8 */
+  --fg-subtle: #8f9cb0;
 
-  --surface: #161b21;
-  --surface-hover: #1c232b;
-  --surface-strong: #1c232b;
-  --overlay: #161b21;
-  --surface-solid: #161b21;
-  --overlay-solid: #1c232b;
-  --border: #2a333d;
-  --border-strong: #3a4552;
+  --surface: #121821;
+  --surface-hover: #18212d;
+  --surface-strong: #18212d;
+  --overlay: #121821;
+  --surface-solid: #121821;
+  --overlay-solid: #18212d;
+  --border: #243041;
+  --border-strong: #344256;
   --highlight: none;
   --shadow: none;
-  --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.55);
 
-  --accent: #4ea1ff;
-  --accent-strong: #8cc2ff;
-  --accent-fg: #0f1216; /* цагаан текст #4ea1ff дээр 2.9:1 → бараан */
-  --accent-soft: rgb(78 161 255 / 0.14);
-  --up: #2fbf71;
-  --up-soft: rgb(47 191 113 / 0.14);
-  --down: #f47a7a;
-  --down-soft: rgb(239 91 91 / 0.14);
-  --warn: #e6b23a;
-  --warn-soft: rgb(230 178 58 / 0.14);
-  --focus: #4ea1ff;
-  --skeleton: rgb(255 255 255 / 0.08);
-  --series-1: #4ea1ff;
-  --series-2: #e7ecf1;
+  --accent: #5fa8ff; /* 7.2:1 */
+  --accent-strong: #a3cbff;
+  --accent-fg: #0b0f15; /* accent дээр 7.8:1 */
+  --accent-soft: rgb(95 168 255 / 0.13);
+  --up: #3ccf85; /* 8.9:1 */
+  --up-soft: rgb(60 207 133 / 0.13);
+  --down: #ff7a7f; /* 7.1:1 */
+  --down-soft: rgb(255 122 127 / 0.13);
+  --warn: #eab54a;
+  --warn-soft: rgb(234 181 74 / 0.14);
+  --focus: #5fa8ff;
+  --skeleton: rgb(255 255 255 / 0.07);
+  --series-1: #5fa8ff;
+  --series-2: #e6ebf2;
   --series-3: #2f7fd6;
-  --series-4: #2fbf71;
-  --series-5: #e6b23a;
+  --series-4: #3ccf85;
+  --series-5: #eab54a;
 }
