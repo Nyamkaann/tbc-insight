@@ -1,25 +1,25 @@
 {
   "jobs": {
     "backfill": {
-      "lastRun": "2026-12-07T06:30:19.416Z",
-      "lastSuccess": "2026-12-07T06:30:19.416Z",
+      "lastRun": "2026-12-07T07:23:59.923Z",
+      "lastSuccess": "2026-12-07T07:23:59.923Z",
       "ok": true,
       "sources": {
         "market": {
-          "at": "2026-12-07T06:30:18.853Z",
-          "changed": true,
+          "at": "2026-12-07T07:23:59.138Z",
+          "changed": false,
           "ok": true,
-          "records": 299
+          "records": 2702
         }
       }
     },
     "compute": {
-      "lastRun": "2026-12-07T01:48:54.092Z",
-      "lastSuccess": "2026-12-07T01:48:54.092Z",
+      "lastRun": "2026-12-07T07:24:02.579Z",
+      "lastSuccess": "2026-12-07T07:24:02.579Z",
       "ok": true,
       "sources": {
         "backtest": {
-          "at": "2026-12-07T01:48:53.638Z",
+          "at": "2026-12-07T07:24:02.326Z",
           "changed": true,
           "ok": true,
           "records": 60
@@ -37,7 +37,7 @@
           "records": 26
         },
         "scores": {
-          "at": "2026-12-07T01:48:53.453Z",
+          "at": "2026-12-07T07:24:02.261Z",
           "changed": true,
           "ok": true,
           "records": 26

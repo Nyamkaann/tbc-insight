@@ -222,6 +222,19 @@ export function parseTradingReport(html: string): TradingReportResult {
 }
 
 /**
+ * `maxGapDays`-ээс урт завсрын дараах хамгийн сүүлийн тасралтгүй хэсэг. 2015–2017 онд мэдээнд TOP-20-ын
+ * оронд MSE ALL гардаг тул TOP-20 цуваа 2015-02 → 2018-02 тасардаг. Завсрыг холбож зурвал худал өсөлт харагдана.
+ */
+export function latestContiguous<T extends { d: string }>(series: T[], maxGapDays = 90): T[] {
+  let start = 0;
+  for (let i = 1; i < series.length; i++) {
+    const gap = (Date.parse(series[i]!.d) - Date.parse(series[i - 1]!.d)) / 86_400_000;
+    if (gap > maxGapDays) start = i;
+  }
+  return series.slice(start);
+}
+
+/**
  * Индексийн цуваанаас тусгаарлагдсан огцом үсрэлтийг (бичвэрийн алдаа, буруу задлалт) хасна:
  * өмнөх ба дараах утгаас хоёуланд нь `maxJump`-аас их зөрүүтэй цэг.
  */

@@ -48,7 +48,11 @@ import {
   MSE_SITEMAP,
 } from '../sources/mse/fetch';
 import { slugFromUrl } from '../sources/mse/parse';
-import { dropIndexSpikes, reconcileIndexSign } from '../sources/mse/trading-report';
+import {
+  dropIndexSpikes,
+  latestContiguous,
+  reconcileIndexSign,
+} from '../sources/mse/trading-report';
 import { z } from 'zod';
 import manualAliases from '../../config/aliases.json';
 import { join } from 'node:path';
@@ -346,7 +350,7 @@ export async function taskTradingReports(
 
   // TOP-20-ын бодит цуваа (жишээ өгөгдлийг орлоно)
   const raw = days.flatMap((d) => (d.top20 ? [{ d: d.date, value: d.top20.value }] : []));
-  const series = dropIndexSpikes(raw);
+  const series = latestContiguous(dropIndexSpikes(raw));
   if (series.length > 0) {
     const last = days.findLast((d) => d.top20);
     await writeJsonIfChanged(

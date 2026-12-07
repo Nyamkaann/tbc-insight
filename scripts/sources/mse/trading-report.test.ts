@@ -6,6 +6,7 @@ import {
   extractMovers,
   extractTradeDate,
   isTradingReportUrl,
+  latestContiguous,
   parseTradingReport,
   parseTradingReportUrls,
   reconcileIndexSign,
@@ -204,5 +205,15 @@ describe('reconcileIndexSign', () => {
   it('leaves multi-day gaps and consistent days alone', () => {
     const days = [day(100, null), day(103, -0.01), day(104, 0.0097)];
     expect(reconcileIndexSign(days)).toEqual(days);
+  });
+});
+
+describe('latestContiguous', () => {
+  it('keeps only the run after the last long gap', () => {
+    const s = ['2015-01-05', '2015-02-06', '2018-02-19', '2018-02-20', '2018-05-01'].map((d) => ({
+      d,
+      value: 1,
+    }));
+    expect(latestContiguous(s).map((p) => p.d)).toEqual(['2018-02-19', '2018-02-20', '2018-05-01']);
   });
 });
