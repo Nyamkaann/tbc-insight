@@ -1,6 +1,6 @@
 {
   "currency": "MNT",
-  "fetchedAt": "2026-12-06T09:06:08.000Z",
+  "fetchedAt": "2026-12-07T07:36:16.000Z",
   "periods": [
     {
       "dps": null,
@@ -83,15 +83,15 @@
     {
       "dps": 1.5,
       "extraction": "text",
-      "netIncome": 2432193000,
+      "netIncome": 4001907000,
       "period": "FY2021",
       "periodEnd": "2021-12-31",
       "publishedAt": "2022-02-09",
       "revenue": null,
       "sharesOutstanding": 739301683,
-      "totalAssets": 40735460000,
+      "totalAssets": 39306562000,
       "totalDebt": null,
-      "totalEquity": 17713818000
+      "totalEquity": 19813873000
     },
     {
       "dps": null,

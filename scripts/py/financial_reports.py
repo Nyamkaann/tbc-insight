@@ -122,8 +122,25 @@ def _junk(part: str) -> bool:
     return len(part) <= 3 and not re.search(r"\d", part)
 
 
+DATE_COL_RE = re.compile(r"^(\d{4})(?:[.\-/](\d{2})[.\-/](\d{2}))?$")
+
+
+def current_first(lines: list[str]) -> bool:
+    """Тайлант үе эхний баганад уу. MSE-ийн загварт (Эхний/Эцсийн үлдэгдэл) тайлант үе сүүлд байдаг ч аудитын
+    тайланд "2023.06.30   2022.12.31" эсвэл "2022   2021" гэж эхэнд нь байдаг (GOV). Эхний ийм толгойгоор шийднэ."""
+    for line in lines:
+        parts = [x.strip() for x in re.split(r"\s{3,}", line.strip()) if x.strip()]
+        dates = [m.groups() for x in parts if (m := DATE_COL_RE.match(x))]
+        if len(dates) == 2 and len(parts) - 2 <= 1 and not any(DATE_COL_RE.match(x) is None and re.search(r"\d", x) for x in parts):
+            a, b = ("".join(g or "" for g in d) for d in dates)
+            if a[:4] != b[:4] or (len(a) == len(b) == 8 and a != b):
+                return a > b
+    return False
+
+
 def parse_lines(lines: list[str]) -> Parsed:
     out = Parsed()
+    first = current_first(lines)
     text = "\n".join(lines)
     out.unit = detect_unit("\n".join(lines[:400]))
     m = re.search(r"Тайлант үе:\s*(\d{4}\.\d{2}\.\d{2})\s*-\s*(\d{4}\.\d{2}\.\d{2})", text)
@@ -147,7 +164,9 @@ def parse_lines(lines: list[str]) -> Parsed:
                 continue
             hit = any(re.search(p, nl) or re.search(_nospace(p), ns) for p in pats)
             if hit and not any(re.search(x, nl) or re.search(_nospace(x), ns) for x in excl):
-                v = parse_num(values[-1])
+                # 2 үе (+тодруулгын дугаар) бол тайлант үе = сүүлээсээ 2 дахь. 4+ баганатай (сегментийн
+                # хүснэгт гэх мэт) мөрөнд нийт дүн сүүлд байдаг тул хэвээр
+                v = parse_num(values[-2] if first and len(values) in (2, 3) else values[-1])
                 if key in POSITIVE_ONLY and (v is None or v <= 0):
                     break
                 out.raw[key] = v * out.unit if v is not None else None

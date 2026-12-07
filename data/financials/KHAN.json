@@ -1,15 +1,15 @@
 {
   "currency": "MNT",
-  "fetchedAt": "2026-12-06T09:06:08.000Z",
+  "fetchedAt": "2026-12-07T07:36:16.000Z",
   "periods": [
     {
       "dps": 0,
       "extraction": "text",
-      "netIncome": 291529083000,
+      "netIncome": 448772199000,
       "period": "FY2022",
       "periodEnd": "2022-12-31",
       "publishedAt": "2023-06-30",
-      "revenue": 1139951636000,
+      "revenue": 1327391147000,
       "sharesOutstanding": 1912198000,
       "totalAssets": 14952713346000,
       "totalDebt": null,

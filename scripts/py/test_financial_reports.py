@@ -86,6 +86,23 @@ class ParseTests(unittest.TestCase):
         self.assertIsNone(f["totalDebt"])
         self.assertEqual(fr.check(f), [])
 
+    def test_current_period_first_column(self):
+        # GOV-ийн аудитын тайлан: тайлант үе эхэнд, өмнөх үе сүүлд, тодруулгын дугаартай
+        lines = """
+                                                          2023.12.31      2022.12.31
+Нийт хөрөнгө                                   5      294,265,359     298,112,167
+Тайлант жилийн цэвэр алдагдал                            (6,767,958)     (6,997,610)
+""".strip("\n").split("\n")
+        self.assertTrue(fr.current_first(lines))
+        p = fr.parse_lines(lines)
+        self.assertEqual(p.raw["totalAssets"], 294_265_359)
+        self.assertEqual(p.raw["netIncome"], -6_767_958)
+        # MSE-ийн загвар (өсөх дараалал) болон огноогүй тайлан хэвээр
+        self.assertFalse(fr.current_first(MOF))
+        self.assertFalse(fr.current_first(BOM))
+        self.assertTrue(fr.current_first(["   Тодруулга        2022              2021"]))
+        self.assertFalse(fr.current_first(["         2021              2022"]))
+
     def test_bom_template_thousands(self):
         f = fr.to_fields(fr.parse_lines(BOM))
         self.assertAlmostEqual(f["totalAssets"], 19_813_213_584_000, places=0)
