@@ -56,8 +56,8 @@ test('нүүр: бодит макро болон жишээ өгөгдлийн �
 test('жишээ өгөгдлийн баннер: дэлгэрэнгүй нээгдэж, хаавал санагдана', async ({ page }) => {
   await page.goto('/stocks/APU');
   const banner = page.getByRole('note').filter({ hasText: 'Жишээ өгөгдөл' });
-  await banner.getByText('Дэлгэрэнгүй').click();
-  await expect(banner.getByText(/бодит эх сурвалжаас ирдэг/)).toBeVisible();
+  await banner.getByText('Дэлгэрэнгүй', { exact: true }).click();
+  await expect(banner.getByText(/Бусад нь бодит: TOP-20 индекс/)).toBeVisible();
   await banner.getByRole('button', { name: /анхааруулгыг хаах/ }).click();
   await expect(banner).toHaveCount(0);
   await page.goto('/compare');
