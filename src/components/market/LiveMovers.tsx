@@ -82,7 +82,7 @@ export default function LiveMovers({ initial, url, names, basePath }: Props) {
           onChange={setView}
           size="sm"
         />
-        <DataFreshness asOf={data.asOf} />
+        <DataFreshness asOf={data.asOf} market />
       </div>
       {rows.length === 0 ? (
         <p className="py-6 text-center text-sm text-fg-muted">Энэ ангилалд хувьцаа алга</p>

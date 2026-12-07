@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react';
 import { formatTimeULAT, isStale, relativeTimeMn, STALE_MINUTES } from '@/lib/time';
+import { isMarketDataStale } from '@/lib/core/market';
+import { HOLIDAYS, SESSIONS } from '../../../config/market';
+
+/** Арилжаа эхлэх (дуудлага худалдаа) ба хаалтын ханш тогтоож дуусах цаг */
+const MARKET_HOURS = { open: SESSIONS[0]!.start, closeEnd: SESSIONS.at(-1)!.end };
 
 interface Props {
   asOf: string | null | undefined;
@@ -7,10 +12,20 @@ interface Props {
   staleAfter?: number;
   /** Дэлгэрэнгүй текст: "Сүүлд шинэчлэгдсэн: 10:35 (3 мин өмнө)" */
   verbose?: boolean;
+  /**
+   * Ханшийн өгөгдөл: арилжааны хуваарийг тооцно. Амралт, шөнө зэрэг арилжаагүй үед сүүлийн
+   * хаалтын өгөгдлийг хуучирсан гэж үзэхгүй.
+   */
+  market?: boolean;
 }
 
-/** "Сүүлд шинэчлэгдсэн: HH:mm". 30 минутаас хуучирвал анхааруулна. 30 сек тутам дахин тооцно. */
-export default function DataFreshness({ asOf, staleAfter = STALE_MINUTES, verbose = true }: Props) {
+/** "Сүүлд шинэчлэгдсэн: HH:mm". Хуучирвал анхааруулна. 30 сек тутам дахин тооцно. */
+export default function DataFreshness({
+  asOf,
+  staleAfter = STALE_MINUTES,
+  verbose = true,
+  market = false,
+}: Props) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 30_000);
@@ -20,7 +35,9 @@ export default function DataFreshness({ asOf, staleAfter = STALE_MINUTES, verbos
   if (!asOf) {
     return <span className="text-xs text-fg-muted">Шинэчлэгдсэн цаг тодорхойгүй</span>;
   }
-  const stale = isStale(asOf, now, staleAfter);
+  const stale = market
+    ? isMarketDataStale(asOf, new Date(now), HOLIDAYS, MARKET_HOURS, staleAfter)
+    : isStale(asOf, now, staleAfter);
   return (
     <span
       className={[

@@ -27,7 +27,7 @@ export default function MarketStatus() {
   }, []);
   if (!phase)
     return (
-      <span className="inline-block h-7 w-40 rounded-full bg-surface-strong" aria-hidden="true" />
+      <span className="inline-block h-7 w-64 rounded-full bg-surface-strong" aria-hidden="true" />
     );
   const l = LABEL[phase];
   return (

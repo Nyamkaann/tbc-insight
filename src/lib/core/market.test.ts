@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   hhmmToMinutes,
+  isMarketDataStale,
   isTradingDay,
   isWithinWindow,
   marketPhase,
@@ -75,5 +76,39 @@ describe('previousTradingDay', () => {
   });
   it('throws when nothing is found', () => {
     expect(() => previousTradingDay(ulat('2026-12-07T11:00:00'), holidays, 1)).toThrow();
+  });
+});
+
+describe('isMarketDataStale', () => {
+  const hours = { open: '09:40', closeEnd: '13:05' };
+  // 2026-12-04 баасан, 13:05 ULAT хаалт
+  const fridayClose = '2026-12-04T05:05:00.000Z';
+  const at = (iso: string) => new Date(iso);
+
+  it('treats Friday close data as fresh over the weekend', () => {
+    expect(isMarketDataStale(fridayClose, at('2026-12-06T04:00:00Z'), [], hours, 30)).toBe(false);
+    expect(isMarketDataStale(fridayClose, at('2026-12-07T01:30:00Z'), [], hours, 30)).toBe(false); // Даваа 09:30
+  });
+
+  it('is stale once the next session has run past the threshold', () => {
+    expect(isMarketDataStale(fridayClose, at('2026-12-07T02:20:00Z'), [], hours, 30)).toBe(true); // Даваа 10:20
+    expect(isMarketDataStale(fridayClose, at('2026-12-07T06:00:00Z'), [], hours, 30)).toBe(true); // Даваа 14:00
+  });
+
+  it('applies the threshold during trading hours', () => {
+    const now = at('2026-12-07T03:00:00Z'); // 11:00
+    expect(isMarketDataStale('2026-12-07T02:45:00Z', now, [], hours, 30)).toBe(false);
+    expect(isMarketDataStale('2026-12-07T02:15:00Z', now, [], hours, 30)).toBe(true);
+  });
+
+  it('skips holidays when finding the last close', () => {
+    // Даваа баяр бол Мягмар 09:00-д баасан гарагийн өгөгдөл хэвийн
+    expect(
+      isMarketDataStale(fridayClose, at('2026-12-08T01:00:00Z'), ['2026-12-07'], hours, 30),
+    ).toBe(false);
+  });
+
+  it('flags invalid timestamps', () => {
+    expect(isMarketDataStale('nope', at('2026-12-06T04:00:00Z'), [], hours, 30)).toBe(true);
   });
 });

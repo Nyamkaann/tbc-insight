@@ -72,3 +72,38 @@ export function previousTradingDay(d: Date, holidays: readonly string[], maxLook
   }
   throw new Error('No trading day found within lookback');
 }
+
+/**
+ * Хамгийн сүүлд дууссан арилжааны хаалтын мөч (UTC Date). `closeEnd` = "13:05" гэх мэт ULAT цаг.
+ * Арилжааны өдөр хаалтаас хойш бол өнөөдрийн, бусад үед өмнөх арилжааны өдрийн хаалт.
+ */
+export function lastSessionClose(d: Date, holidays: readonly string[], closeEnd: string): Date {
+  const { date, minutes } = toUlatParts(d);
+  const day =
+    isTradingDay(d, holidays) && minutes >= hhmmToMinutes(closeEnd)
+      ? date
+      : previousTradingDay(d, holidays);
+  return new Date(Date.parse(`${day}T${closeEnd.padStart(5, '0')}:00+08:00`));
+}
+
+/**
+ * Ханшийн өгөгдөл хуучирсан эсэх, арилжааны хуваарийг тооцож.
+ * Арилжааны цагт (`open`-оос `closeEnd` хүртэл) `thresholdMinutes`-ээс хуучин бол хуучирсан.
+ * Арилжаагүй үед (шөнө, амралт, баяр) сүүлийн хаалтаас хойш `thresholdMinutes` дотор
+ * шинэчлэгдсэн бол хэвийн: тэр өгөгдөл хамгийн сүүлийнх нь.
+ */
+export function isMarketDataStale(
+  asOf: Date | string,
+  now: Date,
+  holidays: readonly string[],
+  hours: { open: string; closeEnd: string },
+  thresholdMinutes: number,
+): boolean {
+  const t = (asOf instanceof Date ? asOf : new Date(asOf)).getTime();
+  if (Number.isNaN(t)) return true;
+  const tol = thresholdMinutes * 60_000;
+  if (isWithinWindow(now, { start: hours.open, end: hours.closeEnd }, holidays)) {
+    return now.getTime() - t > tol;
+  }
+  return lastSessionClose(now, holidays, hours.closeEnd).getTime() - t > tol;
+}
