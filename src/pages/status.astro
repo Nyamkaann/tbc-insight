@@ -10,12 +10,14 @@ import {
   loadDividends,
   loadFx,
   loadInflation,
+  loadMarketDays,
   loadMetrics,
   loadPolicyRate,
   loadQuotes,
   loadScores,
   loadSecurities,
   loadStatus,
+  loadTop20,
 } from '@/lib/data/load';
 import { formatDateTimeULAT, formatDateULAT, formatTimeULAT } from '@/lib/time';
 
@@ -32,6 +34,7 @@ const SOURCE_LABEL: Record<string, string> = {
   securities: 'Үнэт цаасны жагсаалт (open.mse.mn)',
   disclosures: 'Мэдээлэл ил тод болгол (open.mse.mn)',
   dividends: 'Ногдол ашгийн мэдээ (mse.mn)',
+  market: 'Арилжааны мэдээ, TOP-20 (mse.mn)',
   policyRate: 'Бодлогын хүү (Монголбанк)',
   inflation: 'Инфляци (Монголбанк)',
   depositRate: 'Хадгаламжийн хүү (stat.mongolbank.mn)',
@@ -55,6 +58,8 @@ const datasets = [
   { name: 'Бодлогын хүү', file: loadPolicyRate(), count: loadPolicyRate()?.changes.length },
   { name: 'Инфляци', file: loadInflation(), count: loadInflation()?.monthly.length },
   { name: 'Хадгаламжийн хүү', file: loadDepositRate(), count: loadDepositRate()?.monthly.length },
+  { name: 'Арилжааны мэдээ', file: loadMarketDays(), count: loadMarketDays()?.days.length },
+  { name: 'TOP-20 индекс', file: loadTop20(), count: loadTop20()?.series.length },
   { name: 'Live ханш', file: loadQuotes(), count: loadQuotes()?.quotes.length },
 ];
 const metrics = loadMetrics();

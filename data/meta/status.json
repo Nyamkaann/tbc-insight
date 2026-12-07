@@ -1,5 +1,18 @@
 {
   "jobs": {
+    "backfill": {
+      "lastRun": "2026-12-07T06:30:19.416Z",
+      "lastSuccess": "2026-12-07T06:30:19.416Z",
+      "ok": true,
+      "sources": {
+        "market": {
+          "at": "2026-12-07T06:30:18.853Z",
+          "changed": true,
+          "ok": true,
+          "records": 299
+        }
+      }
+    },
     "compute": {
       "lastRun": "2026-12-07T01:48:54.092Z",
       "lastSuccess": "2026-12-07T01:48:54.092Z",

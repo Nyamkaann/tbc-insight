@@ -9,11 +9,14 @@ import {
   disclosuresFile,
   dividendsFile,
   fxFile,
+  indexFile,
   inflationFile,
+  marketDaysFile,
   policyRateFile,
   securitiesFile,
   type Disclosure,
   type Dividend,
+  type MarketDay,
   type SecuritiesFile,
 } from '../../src/lib/data/schemas';
 import type { HttpClient } from '../lib/http';
@@ -37,8 +40,15 @@ import {
   OPEN_MSE_HOME,
 } from '../sources/openmse/fetch';
 import { buildAliasIndex } from '../sources/openmse/parse';
-import { fetchDividendNews, fetchDividendNewsUrls, MSE_SITEMAP } from '../sources/mse/fetch';
+import {
+  fetchDividendNews,
+  fetchDividendNewsUrls,
+  fetchTradingReport,
+  fetchTradingReportUrls,
+  MSE_SITEMAP,
+} from '../sources/mse/fetch';
 import { slugFromUrl } from '../sources/mse/parse';
+import { dropIndexSpikes, reconcileIndexSign } from '../sources/mse/trading-report';
 import { z } from 'zod';
 import manualAliases from '../../config/aliases.json';
 import { join } from 'node:path';
@@ -267,4 +277,99 @@ export async function taskDividends(
     remaining: Math.max(0, pending.length - batch.length),
   });
   return { changed: w.changed, records: dividends.length };
+}
+
+// ---------------- mse.mn өдрийн арилжааны мэдээ → зах зээлийн хураангуй, TOP-20 ----------------
+const tradingIndexPath = join(ROOT, 'data', 'meta', 'mse-trading-news.json');
+const tradingIndexSchema = z.object({
+  processed: z.record(z.string(), z.enum(['ok', 'not-report', 'no-date', 'no-data', 'error'])),
+});
+
+/** Нэг өдрийн хоёр мэдээ (монгол, англи, засварласан) байвал илүү бүрэн мэдээлэлтэйг нь үлдээнэ */
+function completeness(d: MarketDay): number {
+  const eq = Object.values(d.equity).filter((v) => v !== null).length;
+  return (
+    eq +
+    (d.top20 ? 3 : 0) +
+    (d.mseAll ? 1 : 0) +
+    (d.marketCap ? 1 : 0) +
+    (d.totalTurnover ? 1 : 0) +
+    d.gainers.length +
+    d.losers.length
+  );
+}
+
+export async function taskTradingReports(
+  http: HttpClient,
+  { maxNew = Number(process.env.MSE_TRADING_MAX ?? 40) } = {},
+): Promise<TaskResult> {
+  const index = (await readJson(tradingIndexPath, tradingIndexSchema)) ?? { processed: {} };
+  const existing = await readJson(DATA_PATHS.marketDays, marketDaysFile);
+
+  const entries = await fetchTradingReportUrls(http);
+  const pending = entries
+    .filter((e) => {
+      const st = index.processed[slugFromUrl(e.url)];
+      return st === undefined || st === 'error';
+    })
+    // Шинэ мэдээнээс эхэлнэ (lastmod-гүйг хамгийн сүүлд)
+    .sort((a, b) => (b.lastmod ?? '').localeCompare(a.lastmod ?? ''));
+  const batch = pending.slice(0, maxNew);
+
+  const byDate = new Map<string, MarketDay>((existing?.days ?? []).map((d) => [d.date, d]));
+  let parsed = 0;
+  for (const { url } of batch) {
+    const slug = slugFromUrl(url);
+    try {
+      const r = await fetchTradingReport(http, url);
+      index.processed[slug] = r.ok ? 'ok' : r.reason;
+      if (!r.ok) continue;
+      parsed++;
+      const day: MarketDay = { ...r.value, sourceUrl: url };
+      const prev = byDate.get(day.date);
+      if (!prev || completeness(day) > completeness(prev)) byDate.set(day.date, day);
+    } catch (err) {
+      index.processed[slug] = 'error';
+      log.warn(`trading news failed ${url}`, { error: String(err) });
+    }
+  }
+
+  const days = reconcileIndexSign(
+    [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date)),
+  );
+  const w = await writeJsonIfChanged(
+    DATA_PATHS.marketDays,
+    { source: SOURCES.mse.name, sourceUrl: MSE_SITEMAP, fetchedAt: nowIso(), days },
+    marketDaysFile,
+  );
+  await writeJsonIfChanged(tradingIndexPath, index, tradingIndexSchema);
+
+  // TOP-20-ын бодит цуваа (жишээ өгөгдлийг орлоно)
+  const raw = days.flatMap((d) => (d.top20 ? [{ d: d.date, value: d.top20.value }] : []));
+  const series = dropIndexSpikes(raw);
+  if (series.length > 0) {
+    const last = days.findLast((d) => d.top20);
+    await writeJsonIfChanged(
+      DATA_PATHS.top20,
+      {
+        source: SOURCES.mse.name,
+        sourceUrl: last?.sourceUrl ?? MSE_SITEMAP,
+        fetchedAt: nowIso(),
+        name: 'MSE TOP-20',
+        series,
+      },
+      indexFile,
+    );
+  }
+
+  log.info('trading news', {
+    pending: pending.length,
+    processed: batch.length,
+    parsed,
+    days: days.length,
+    top20Points: series.length,
+    droppedSpikes: raw.length - series.length,
+    remaining: Math.max(0, pending.length - batch.length),
+  });
+  return { changed: w.changed, records: days.length };
 }

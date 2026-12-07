@@ -167,6 +167,33 @@ export const indexFile = fileMeta.extend({
   series: z.array(z.object({ d: isoDate, value: z.number().positive() })),
 });
 
+// ---------- Зах зээлийн өдрийн хураангуй (mse.mn "АРИЛЖААНЫ МЭДЭЭ") ----------
+const indexLevel = z.object({ value: z.number().positive(), changePct: rate.nullable() });
+const mover = z.object({ ticker, changePct: rate });
+const count = z.number().int().nonnegative().nullable();
+const mnt = z.number().positive().nullable();
+export const marketDay = z.object({
+  date: isoDate,
+  publishedAt: isoDate,
+  sourceUrl: z.url(),
+  /** Бүх үнэт цаас, уул уурхайн бүтээгдэхүүний нийт арилжааны дүн */
+  totalTurnover: mnt,
+  equity: z.object({
+    companies: count,
+    turnover: mnt,
+    volume: count,
+    advancers: count,
+    decliners: count,
+    unchanged: count,
+  }),
+  top20: indexLevel.nullable(),
+  mseAll: indexLevel.nullable(),
+  marketCap: mnt,
+  gainers: z.array(mover),
+  losers: z.array(mover),
+});
+export const marketDaysFile = fileMeta.extend({ days: z.array(marketDay) });
+
 // ---------- Тооцоолсон үзүүлэлт ----------
 const n = z.number().nullable();
 export const stockMetricsRow = z.object({
@@ -299,6 +326,8 @@ export type PriceHistoryFile = z.infer<typeof priceHistoryFile>;
 export type FinancialPeriod = z.infer<typeof financialPeriod>;
 export type FinancialsFile = z.infer<typeof financialsFile>;
 export type IndexFile = z.infer<typeof indexFile>;
+export type MarketDay = z.infer<typeof marketDay>;
+export type MarketDaysFile = z.infer<typeof marketDaysFile>;
 export type StockMetricsRow = z.infer<typeof stockMetricsRow>;
 export type MetricsFile = z.infer<typeof metricsFile>;
 export type SectorMediansFile = z.infer<typeof sectorMediansFile>;

@@ -17,6 +17,7 @@ import {
   loadPolicyRate,
   loadQuotes,
   loadSecurities,
+  loadMarketDays,
   loadTop20,
 } from '@/lib/data/load';
 import { dedupeDividends, dividendSignals, type DividendSignalKind } from '@/lib/core/dividends';
@@ -26,6 +27,7 @@ import { url } from '@/lib/url';
 
 const quotes = loadQuotes();
 const top20 = loadTop20();
+const marketDays = loadMarketDays()?.days ?? [];
 const metrics = loadMetrics();
 const securities = loadSecurities();
 const fx = loadFx();
@@ -43,19 +45,40 @@ const names: Record<string, string> = Object.fromEntries(
 const idx = top20?.series ?? [];
 const idxLast = idx.at(-1);
 const idxPrev = idx.at(-2);
-const idxChange = idxLast && idxPrev ? idxLast.value / idxPrev.value - 1 : null;
+// mse.mn-ийн мэдээнд бичсэн өдрийн өөрчлөлт (дунд нь мэдээ дутуу байж болох тул цуваанаас тооцохоос найдвартай)
+const lastDay = marketDays.at(-1);
+const idxChange =
+  lastDay?.top20 && lastDay.date === idxLast?.d && lastDay.top20.changePct !== null
+    ? lastDay.top20.changePct
+    : idxLast && idxPrev
+      ? idxLast.value / idxPrev.value - 1
+      : null;
 const idxPoints: Array<[string, number]> = idx.map((p) => [p.d, p.value]);
 
 // ---- Зах зээлийн өргөн ----
+// mse.mn-ийн өдрийн арилжааны мэдээ (бодит) байвал түүнийг, үгүй бол ханшийн файлаас тооцно
 const q = quotes?.quotes ?? [];
-const totalValue = q.reduce((s, x) => s + (x.value ?? 0), 0);
-const up = q.filter((x) => (x.changePct ?? 0) > 0).length;
-const down = q.filter((x) => (x.changePct ?? 0) < 0).length;
-const flat = q.length - up - down;
 const rows = metrics?.rows ?? [];
-const marketCap = rows.reduce((s, r) => s + (r.marketCap ?? 0), 0);
-const avgValue30 = rows.reduce((s, r) => s + (r.avgValue30 ?? 0), 0);
+const eq = lastDay?.equity;
+const realBreadth = eq?.advancers != null && eq.decliners != null && eq.unchanged != null;
+const up = realBreadth ? eq.advancers! : q.filter((x) => (x.changePct ?? 0) > 0).length;
+const down = realBreadth ? eq.decliners! : q.filter((x) => (x.changePct ?? 0) < 0).length;
+const flat = realBreadth ? eq.unchanged! : q.length - up - down;
+const breadthTotal = up + down + flat;
+const recentTurnover = marketDays
+  .slice(-31, -1)
+  .flatMap((d) => (d.equity.turnover ? [d.equity.turnover] : []));
+const realValue = eq?.turnover ?? null;
+const totalValue = realValue ?? q.reduce((s, x) => s + (x.value ?? 0), 0);
+const avgValue30 =
+  realValue !== null && recentTurnover.length >= 10
+    ? recentTurnover.reduce((s, v) => s + v, 0) / recentTurnover.length
+    : realValue === null
+      ? rows.reduce((s, r) => s + (r.avgValue30 ?? 0), 0)
+      : 0;
 const valueVs30 = avgValue30 > 0 ? totalValue / avgValue30 - 1 : null;
+const realCap = lastDay?.marketCap ?? null;
+const marketCap = realCap ?? rows.reduce((s, r) => s + (r.marketCap ?? 0), 0);
 
 // ---- Салбарын өнөөдрийн өөрчлөлт (үнэлгээгээр жигнэсэн) ----
 const capByTicker = new Map(
@@ -124,18 +147,22 @@ const tickerItems = q.map((x) => ({
   changePct: x.changePct ?? 0,
 }));
 const sample = quotes?.sample || top20?.sample;
+const sampleWhat = top20?.sample ? 'Хувьцааны ханш, индекс' : undefined;
 ---
 
 <BaseLayout title="Зах зээлийн тойм">
   <Ticker slot="ticker" items={tickerItems} />
 
   <div class="space-y-6">
-    {sample && <SampleBanner />}
+    {sample && <SampleBanner what={sampleWhat} />}
 
     <header class="flex flex-wrap items-center gap-3">
       <h1 class="mr-2 text-2xl font-bold tracking-tight">Зах зээлийн тойм</h1>
       <MarketStatus client:load />
-      <a href={url('/compare')} class="ml-auto text-sm font-semibold text-accent hover:underline">
+      <a
+        href={url('/compare')}
+        class="ml-auto basis-full text-right text-sm font-semibold text-accent hover:underline sm:basis-auto"
+      >
         Компани харьцуулах →
       </a>
     </header>
@@ -158,11 +185,14 @@ const sample = quotes?.sample || top20?.sample;
         change={valueVs30}
         higherIsBetter={null}
         changeLabel="30 өдрийн дунджаас"
+        note={realValue !== null ? 'Хувьцааны энгийн арилжаа' : undefined}
+        asOf={realValue !== null ? lastDay?.date : undefined}
       />
       <KpiCard
         label="Зах зээлийн үнэлгээ, ₮"
         value={abbreviate(marketCap)}
-        note={`${rows.length} хувьцаа`}
+        note={realCap !== null ? 'mse.mn' : `${rows.length} хувьцаа`}
+        asOf={realCap !== null ? lastDay?.date : undefined}
       />
       <div class="glass flex flex-col rounded-xl p-4">
         <p class="lbl">Өссөн · Буурсан · Тогтвортой</p>
@@ -172,15 +202,20 @@ const sample = quotes?.sample || top20?.sample;
           <span class="text-down">{down}</span>
           <span class="text-fg-muted"> · {flat}</span>
         </p>
-        {q.length > 0 && (
+        {breadthTotal > 0 && (
           <div
             class="mt-3 flex h-2 overflow-hidden rounded-full bg-surface-strong"
             role="img"
             aria-label={`${up} өссөн, ${down} буурсан, ${flat} тогтвортой`}
           >
-            <span class="bg-up" style={`width: ${(up / q.length) * 100}%`} />
-            <span class="bg-down" style={`width: ${(down / q.length) * 100}%`} />
+            <span class="bg-up" style={`width: ${(up / breadthTotal) * 100}%`} />
+            <span class="bg-down" style={`width: ${(down / breadthTotal) * 100}%`} />
           </div>
+        )}
+        {realBreadth && lastDay && (
+          <p class="mt-auto pt-1.5 text-2xs text-fg-muted">
+            <time datetime={lastDay.date}>{lastDay.date}</time>
+          </p>
         )}
       </div>
     </section>

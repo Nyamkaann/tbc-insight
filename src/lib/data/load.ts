@@ -13,6 +13,7 @@ import {
   fxFile,
   indexFile,
   inflationFile,
+  marketDaysFile,
   metricsFile,
   policyRateFile,
   priceHistoryFile,
@@ -45,6 +46,7 @@ export const loadPolicyRate = () => load('data/macro/policy-rate.json', policyRa
 export const loadInflation = () => load('data/macro/cpi.json', inflationFile);
 export const loadDepositRate = () => load('data/macro/deposit-rate.json', depositRateFile);
 export const loadTop20 = () => load('data/market/top20.json', indexFile);
+export const loadMarketDays = () => load('data/market/daily.json', marketDaysFile);
 export const loadQuotes = () => load('public/data/live/quotes.json', quotesFile);
 export const loadScores = () => load('data/derived/scores.json', scoresFile);
 export const loadBacktest = () => load('data/derived/backtest.json', backtestFile);

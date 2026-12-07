@@ -50,6 +50,16 @@ export const SOURCES = {
     minIntervalMs: 1200,
     disallow: [],
   },
+  marketinfo: {
+    id: 'marketinfo',
+    name: 'Marketinfo.mn',
+    host: 'service.marketinfo.mn',
+    baseUrl: 'https://service.marketinfo.mn',
+    minIntervalMs: 2000,
+    // ЗӨВХӨН ДОТООД ТУЛГАЛТ (scripts/jobs/verify-marketinfo.ts): нэвтрэлтгүй нээлттэй 2 endpoint-оос өөр
+    // юманд хандахгүй, өгөгдлийг хадгалж, нийтлэхгүй. Үйлчилгээний нөхцөл 2.9, 3.1 (docs/data-sources.md).
+    disallow: ['/payment', '/user', '/auth', '/admin', '/data/pack'],
+  },
 } as const satisfies Record<string, SourceConfig>;
 
 export type SourceId = keyof typeof SOURCES;
