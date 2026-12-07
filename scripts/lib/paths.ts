@@ -17,6 +17,7 @@ export const DATA_PATHS = {
   sectors: d('sectors.json'),
   top20: d('market', 'top20.json'),
   marketDays: d('market', 'daily.json'),
+  reviewsDir: d('reviews', 'weekly'),
   metrics: d('derived', 'metrics.json'),
   sectorMedians: d('derived', 'sector-medians.json'),
   scores: d('derived', 'scores.json'),

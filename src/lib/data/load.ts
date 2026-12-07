@@ -18,6 +18,8 @@ import {
   policyRateFile,
   priceHistoryFile,
   quotesFile,
+  reviewFile,
+  type ReviewFile,
   sectorMediansFile,
   securitiesFile,
   statusFile,
@@ -53,6 +55,17 @@ export const loadBacktest = () => load('data/derived/backtest.json', backtestFil
 export const loadStatus = () => load('data/meta/status.json', statusFile);
 export const loadPrices = (ticker: string) => load(`data/prices/daily/${ticker}.json`, priceHistoryFile);
 export const loadFinancials = (ticker: string) => load(`data/financials/${ticker}.json`, financialsFile);
+
+/** Долоо хоногийн тойм мэдээ, шинэ нь эхэндээ */
+export function loadWeeklyReviews(): ReviewFile[] {
+  const dir = join(ROOT, 'data/reviews/weekly');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => load(`data/reviews/weekly/${f}`, reviewFile))
+    .filter((r): r is ReviewFile => r !== null)
+    .sort((a, b) => (a.id < b.id ? 1 : -1));
+}
 
 export function tickersWithPrices(): string[] {
   const dir = join(ROOT, 'data/prices/daily');

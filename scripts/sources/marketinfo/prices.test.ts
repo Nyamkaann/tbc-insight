@@ -84,7 +84,7 @@ describe('updateHistory', () => {
     expect(h.historyStart).toBe('2026-12-07');
     expect(h.lastClose).toEqual({ d: '2026-12-07', c: 900, prev: 880 });
     expect(h.bars).toEqual([
-      { d: '2026-12-07', o: 885, h: 905, l: 880, c: 900, v: 100, val: 90000 },
+      { d: '2026-12-07', o: 885, h: 905, l: 880, c: 900, v: 100, val: 90000, pc: 880 },
     ]);
   });
 

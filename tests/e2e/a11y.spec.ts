@@ -6,6 +6,7 @@ const PAGES = [
   '/stocks/APU',
   '/compare?t=APU,TDB',
   '/dividends',
+  '/reviews',
   '/portfolio',
   '/methodology',
   '/status',

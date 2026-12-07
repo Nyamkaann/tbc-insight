@@ -91,7 +91,16 @@ export function updateHistory(
     const o = pos(trade.openingPrice) ? trade.openingPrice : close;
     const h = Math.max(pos(trade.highPrice) ? trade.highPrice : close, o, close);
     const l = Math.min(pos(trade.lowPrice) ? trade.lowPrice : close, o, close);
-    const bar = { d: date, o, h, l, c: close, v: trade.volume ?? 0, val: trade.turnover ?? 0 };
+    const bar = {
+      d: date,
+      o,
+      h,
+      l,
+      c: close,
+      v: trade.volume ?? 0,
+      val: trade.turnover ?? 0,
+      ...(pos(trade.previousClose) && { pc: trade.previousClose }),
+    };
     bars = [...bars.filter((b) => b.d !== date), bar].sort((a, b) => (a.d < b.d ? -1 : 1));
   }
   const capDate = company?.closeDate?.slice(0, 10);

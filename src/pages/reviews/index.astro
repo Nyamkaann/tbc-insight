@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import { loadWeeklyReviews } from '@/lib/data/load';
+import { url } from '@/lib/url';
+
+const reviews = loadWeeklyReviews();
+const dot = (d: string) => d.replaceAll('-', '.');
+---
+
+<BaseLayout
+  title="Мэдээ"
+  description="Монголын хөрөнгийн зах зээлийн долоо хоногийн тойм: индекс, арилжаа, хувьцаа, макро."
+>
+  <div class="mx-auto max-w-3xl space-y-6">
+    <header class="space-y-1">
+      <h1 class="text-2xl font-bold tracking-tight">Долоо хоногийн тойм</h1>
+      <p class="text-sm text-fg-muted">
+        mse.mn, marketinfo.mn, Монголбанк, ҮСХ-ны бодит өгөгдлөөс долоо хоног бүр автоматаар
+        бэлтгэнэ.
+      </p>
+    </header>
+
+    {reviews.length === 0 ? (
+      <EmptyState title="Тойм мэдээ алга" description="pnpm build:reviews ажиллуулна уу." />
+    ) : (
+      <ul class="space-y-3" data-review-list>
+        {reviews.map((r, i) => (
+          <li>
+            <a
+              href={url(`/reviews/${r.id}`)}
+              class="glass block rounded-xl p-4 transition-colors hover:bg-surface-hover"
+            >
+              <p class="lbl">
+                {dot(r.from)} – {dot(r.to)} · {r.tradingDays} арилжааны өдөр
+                {i === 0 && <span class="ml-2 text-accent">Шинэ</span>}
+              </p>
+              <h2 class="mt-1 text-base font-semibold">{r.sections[0]?.title ?? r.title}</h2>
+              <p class="mt-1 line-clamp-2 text-sm text-fg-muted">{r.lead}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</BaseLayout>

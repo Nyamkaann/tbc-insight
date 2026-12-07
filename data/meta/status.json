@@ -14,12 +14,12 @@
       }
     },
     "compute": {
-      "lastRun": "2026-12-07T08:15:35.732Z",
-      "lastSuccess": "2026-12-07T08:15:35.732Z",
+      "lastRun": "2026-12-07T08:37:13.243Z",
+      "lastSuccess": "2026-12-07T08:37:13.243Z",
       "ok": true,
       "sources": {
         "backtest": {
-          "at": "2026-12-07T08:15:35.719Z",
+          "at": "2026-12-07T08:37:13.221Z",
           "changed": true,
           "ok": true,
           "records": 0
@@ -31,13 +31,13 @@
           "records": 24
         },
         "metrics": {
-          "at": "2026-12-07T08:15:35.472Z",
+          "at": "2026-12-07T08:37:12.967Z",
           "changed": true,
           "ok": true,
           "records": 166
         },
         "scores": {
-          "at": "2026-12-07T08:15:35.680Z",
+          "at": "2026-12-07T08:37:13.174Z",
           "changed": true,
           "ok": true,
           "records": 164
@@ -76,15 +76,28 @@
       }
     },
     "prices": {
-      "lastRun": "2026-12-07T08:15:35.163Z",
-      "lastSuccess": "2026-12-07T08:15:35.163Z",
+      "lastRun": "2026-12-07T08:37:12.733Z",
+      "lastSuccess": "2026-12-07T08:37:12.733Z",
       "ok": true,
       "sources": {
         "prices": {
-          "at": "2026-12-07T08:15:32.964Z",
+          "at": "2026-12-07T08:37:10.583Z",
           "changed": true,
           "ok": true,
           "records": 166
+        }
+      }
+    },
+    "reviews": {
+      "lastRun": "2026-12-07T08:37:51.589Z",
+      "lastSuccess": "2026-12-07T08:37:51.589Z",
+      "ok": true,
+      "sources": {
+        "weekly": {
+          "at": "2026-12-07T08:37:51.496Z",
+          "changed": false,
+          "ok": true,
+          "records": 0
         }
       }
     },

@@ -148,6 +148,16 @@ test('status: job-уудын төлөв', async ({ page }) => {
   await expect(page.locator('#datasets table tbody tr')).not.toHaveCount(0);
 });
 
+test('мэдээ: долоо хоногийн тойм нүүрнээс нээгдэнэ', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-latest-review]').click();
+  await expect(page.locator('[data-review] h1')).toContainText('Долоо хоногийн тойм');
+  await expect(page.getByText('Хувьцааны зах зээл', { exact: true })).toBeVisible();
+  await expect(page.getByText('Макро эдийн засаг', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: '← Бүх тойм' }).click();
+  await expect(page.locator('[data-review-list] li')).not.toHaveCount(0);
+});
+
 test('mobile: доод цэс @mobile', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('navigation', { name: 'Доод цэс' })).toBeVisible();
@@ -160,6 +170,7 @@ test('mobile: хэвтээ scroll байхгүй @mobile', async ({ page }) => {
     '/compare',
     '/compare?v=bar',
     '/dividends',
+    '/reviews',
     '/portfolio',
     '/methodology',
     '/status',

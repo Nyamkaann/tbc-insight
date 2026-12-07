@@ -20,6 +20,7 @@ import {
   loadSecurities,
   loadMarketDays,
   loadTop20,
+  loadWeeklyReviews,
 } from '@/lib/data/load';
 import { dedupeDividends, dividendSignals, type DividendSignalKind } from '@/lib/core/dividends';
 import { sectorGroup } from '@/lib/compare-data';
@@ -148,6 +149,7 @@ const tickerItems = q.map((x) => ({
   changePct: x.changePct ?? 0,
 }));
 const sample = quotes?.sample || top20?.sample;
+const latestReview = loadWeeklyReviews()[0] ?? null;
 ---
 
 <BaseLayout title="Зах зээлийн тойм">
@@ -165,6 +167,20 @@ const sample = quotes?.sample || top20?.sample;
         Компани харьцуулах →
       </a>
     </header>
+
+    {latestReview && (
+      <a
+        href={url(`/reviews/${latestReview.id}`)}
+        data-latest-review
+        class="glass flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl px-4 py-3 transition-colors hover:bg-surface-hover"
+      >
+        <span class="lbl shrink-0 text-accent">Долоо хоногийн тойм</span>
+        <span class="order-last min-w-0 basis-full text-sm font-medium sm:order-none sm:flex-1 sm:basis-auto sm:truncate">
+          {latestReview.sections[0]?.title ?? latestReview.title}
+        </span>
+        <span class="ml-auto shrink-0 text-sm font-semibold text-accent sm:ml-0">Унших →</span>
+      </a>
+    )}
 
     <section
       aria-label="Зах зээлийн үзүүлэлт"

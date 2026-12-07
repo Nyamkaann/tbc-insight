@@ -131,6 +131,8 @@ export const priceBar = z.object({
   v: z.number().nonnegative(),
   /** арилжааны дүн ₮ */
   val: z.number().nonnegative(),
+  /** өмнөх хаалт (эх сурвалжаас; түүхийн эхний өдрийн өөрчлөлтийг тооцоход) */
+  pc: z.number().positive().optional(),
 });
 export const priceHistoryFile = fileMeta.extend({
   ticker,
@@ -202,6 +204,35 @@ export const marketDay = z.object({
   losers: z.array(mover),
 });
 export const marketDaysFile = fileMeta.extend({ days: z.array(marketDay) });
+
+// ---------- Тойм мэдээ (автоматаар бичсэн) ----------
+export const reviewSection = z.object({
+  id: z.string().min(1),
+  /** Гарчиг: тухайн хэсгийн гол санаа ("TOP-20 индекс 0.14%-иар өслөө") */
+  title: z.string().min(1),
+  kicker: z.string().min(1),
+  paragraphs: z.array(z.string().min(1)),
+  table: z
+    .object({
+      columns: z.array(z.string()),
+      rows: z.array(z.array(z.string())),
+    })
+    .optional(),
+});
+export const reviewFile = z.object({
+  kind: z.literal('weekly'),
+  /** Даваа гарагийн огноо */
+  id: isoDate,
+  from: isoDate,
+  to: isoDate,
+  tradingDays: z.number().int().nonnegative(),
+  title: z.string().min(1),
+  lead: z.string().min(1),
+  generatedAt: isoDateTime,
+  sections: z.array(reviewSection).min(1),
+  tickers: z.array(ticker),
+  sources: z.array(z.object({ name: z.string(), url: z.url() })),
+});
 
 // ---------- Тооцоолсон үзүүлэлт ----------
 const n = z.number().nullable();
@@ -339,6 +370,8 @@ export type MarketDay = z.infer<typeof marketDay>;
 export type MarketDaysFile = z.infer<typeof marketDaysFile>;
 export type StockMetricsRow = z.infer<typeof stockMetricsRow>;
 export type MetricsFile = z.infer<typeof metricsFile>;
+export type ReviewFile = z.infer<typeof reviewFile>;
+export type ReviewSection = z.infer<typeof reviewSection>;
 export type SectorMediansFile = z.infer<typeof sectorMediansFile>;
 export type ScoreRow = z.infer<typeof scoreRow>;
 export type ScoresFile = z.infer<typeof scoresFile>;

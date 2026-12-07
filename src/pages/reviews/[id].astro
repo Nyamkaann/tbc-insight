@@ -1,0 +1,138 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { loadSecurities, loadWeeklyReviews } from '@/lib/data/load';
+import type { ReviewFile } from '@/lib/data/schemas';
+import { url } from '@/lib/url';
+
+export function getStaticPaths() {
+  const all = loadWeeklyReviews();
+  return all.map((review, i) => ({
+    params: { id: review.id },
+    props: { review, newer: all[i - 1] ?? null, older: all[i + 1] ?? null },
+  }));
+}
+
+interface Props {
+  review: ReviewFile;
+  newer: ReviewFile | null;
+  older: ReviewFile | null;
+}
+const { review, newer, older } = Astro.props;
+const known = new Set((loadSecurities()?.securities ?? []).map((s) => s.ticker));
+const dot = (d: string) => d.replaceAll('-', '.');
+const tone = (v: string) => (v.startsWith('+') ? 'text-up' : v.startsWith('−') ? 'text-down' : '');
+---
+
+<BaseLayout title={review.title} description={review.lead}>
+  <article class="mx-auto max-w-3xl space-y-6" data-review>
+    <nav class="text-sm text-fg-muted">
+      <a class="hover:text-fg hover:underline" href={url('/reviews')}>
+        ← Бүх тойм
+      </a>
+    </nav>
+
+    <header class="space-y-2">
+      <p class="lbl">
+        {dot(review.from)} – {dot(review.to)} · {review.tradingDays} арилжааны өдөр
+      </p>
+      <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{review.title}</h1>
+      <p class="text-base text-fg-muted">{review.lead}</p>
+    </header>
+
+    {review.sections.map((s) => (
+      <section class="glass space-y-3 rounded-xl p-5" aria-labelledby={`sec-${s.id}`}>
+        <p class="lbl text-accent">{s.kicker}</p>
+        <h2 id={`sec-${s.id}`} class="text-lg font-semibold leading-snug">
+          {s.title}
+        </h2>
+        {s.paragraphs.map((p) => (
+          <p class="leading-relaxed">{p}</p>
+        ))}
+        {s.table && (
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-border text-left text-fg-muted">
+                  {s.table.columns.map((c, i) => (
+                    <th class:list={['py-2 font-medium', i > 0 && 'text-right']}>{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                {s.table.rows.map((row) => (
+                  <tr>
+                    {row.map((v, i) =>
+                      i === 0 ? (
+                        <td class="py-2 font-semibold">
+                          {known.has(v) ? (
+                            <a class="hover:underline" href={url(`/stocks/${v}`)}>
+                              {v}
+                            </a>
+                          ) : (
+                            v
+                          )}
+                        </td>
+                      ) : (
+                        <td class:list={['num py-2 text-right', tone(v)]}>{v}</td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    ))}
+
+    {review.tickers.filter((t) => known.has(t)).length > 0 && (
+      <section class="space-y-2">
+        <p class="lbl">Дурдсан хувьцаа</p>
+        <ul class="flex flex-wrap gap-2">
+          {review.tickers
+            .filter((t) => known.has(t))
+            .map((t) => (
+              <li>
+                <a
+                  href={url(`/stocks/${t}`)}
+                  class="inline-block rounded-full border border-border px-3 py-1 text-sm hover:border-border-strong"
+                >
+                  {t}
+                </a>
+              </li>
+            ))}
+        </ul>
+      </section>
+    )}
+
+    <footer class="space-y-2 border-t border-border pt-4 text-xs leading-relaxed text-fg-muted">
+      <p>Энэхүү тоймыг бодит өгөгдлөөс автоматаар бэлтгэсэн. Хөрөнгө оруулалтын зөвлөгөө биш.</p>
+      <p>
+        Эх сурвалж:{' '}
+        {review.sources.map((src, i) => (
+          <>
+            {i > 0 && ', '}
+            <a class="underline hover:text-fg" href={src.url} rel="noopener" target="_blank">
+              {src.name}
+            </a>
+          </>
+        ))}
+      </p>
+    </footer>
+
+    <nav class="flex justify-between gap-4 text-sm">
+      {older ? (
+        <a class="hover:underline" href={url(`/reviews/${older.id}`)}>
+          ← {dot(older.from)} – {dot(older.to)}
+        </a>
+      ) : (
+        <span />
+      )}
+      {newer && (
+        <a class="hover:underline" href={url(`/reviews/${newer.id}`)}>
+          {dot(newer.from)} – {dot(newer.to)} →
+        </a>
+      )}
+    </nav>
+  </article>
+</BaseLayout>

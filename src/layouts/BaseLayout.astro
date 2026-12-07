@@ -18,6 +18,7 @@ const ogImage = new URL(url('/logo-full.jpg'), Astro.site).href;
 
 const nav = [
   { href: '/', label: 'Тойм', icon: '◎' },
+  { href: '/reviews', label: 'Мэдээ', icon: '▤' },
   { href: '/compare', label: 'Харьцуулах', icon: '⇄' },
   { href: '/dividends', label: 'Ногдол ашиг', icon: '◈' },
   { href: '/portfolio', label: 'Багц', icon: '◔' },
@@ -152,7 +153,7 @@ const isActive = (href: string) =>
       aria-label="Доод цэс"
       class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
     >
-      <ul class="grid grid-cols-4">
+      <ul class="grid grid-cols-5">
         {nav.map((n) => (
           <li>
             <a
