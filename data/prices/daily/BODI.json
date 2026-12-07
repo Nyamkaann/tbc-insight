@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 114,
+      "d": "2026-12-07",
+      "h": 114.99,
+      "l": 114,
+      "o": 114.99,
+      "v": 337,
+      "val": 38692.23
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 114,
+    "d": "2026-12-07",
+    "prev": 114.99
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "BODI"
+}

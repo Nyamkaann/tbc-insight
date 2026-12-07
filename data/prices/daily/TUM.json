@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 483.31,
+      "d": "2026-12-07",
+      "h": 490,
+      "l": 471,
+      "o": 482,
+      "v": 27588,
+      "val": 13280582.03
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 483.31,
+    "d": "2026-12-07",
+    "prev": 485.08
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "TUM"
+}

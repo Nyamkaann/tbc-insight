@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 390,
+      "d": "2026-12-07",
+      "h": 390,
+      "l": 390,
+      "o": 390,
+      "v": 273,
+      "val": 106470
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 390,
+    "d": "2026-12-07",
+    "prev": 371.79
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "ADL"
+}

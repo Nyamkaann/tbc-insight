@@ -45,22 +45,22 @@ test.describe('нийтлэг', () => {
   });
 });
 
-test('нүүр: бодит макро болон жишээ өгөгдлийн шошго', async ({ page }) => {
+test('нүүр: бодит макро, бодит ханш (жишээ шошгогүй)', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByText('Бодит өгөгдөл')).toBeVisible();
-  await expect(page.locator('[data-sample-tag]')).toHaveText(/жишээ өгөгдөл/);
+  await expect(page.locator('[data-sample-tag]')).toHaveCount(0);
   await expect(page.getByText('Бодлогын хүү').first()).toBeVisible();
-  // ханш жишээ үед ханшийн хөдөлгөөнийг mse.mn-ийн бодит мэдээнээс харуулна
+  // бодит ханш (marketinfo.mn): live жагсаалт
   const movers = page.locator('section[aria-labelledby="movers-title"]');
-  await expect(movers.getByText('Хамгийн их өссөн')).toBeVisible();
-  await expect(movers.getByRole('link', { name: 'mse.mn арилжааны мэдээ' })).toBeVisible();
+  await expect(movers.getByText(/Сүүлд шинэчлэгдсэн/)).toBeVisible();
 });
 
 test('жишээ өгөгдлийн шошго: тайлбар руу хөтөлнө, шар баннер байхгүй', async ({ page }) => {
-  await page.goto('/stocks/APU');
+  // Голомт банкны санхүүгийн тайлан жишээ хэвээр
+  await page.goto('/stocks/GLMT');
   await expect(page.getByRole('note')).toHaveCount(0);
   const tag = page.locator('[data-sample-tag]');
-  await expect(tag).toContainText('Ханш');
+  await expect(tag).toContainText('Санхүүгийн тайлан');
   await expect(tag).toHaveAttribute('title', /TOP-20 индекс/);
   await tag.click();
   await expect(page).toHaveURL(/\/about\/?#sources/);
@@ -69,7 +69,13 @@ test('жишээ өгөгдлийн шошго: тайлбар руу хөтөл
 test('хувьцааны хуудас: chart, tooltip-д томьёо', async ({ page }) => {
   await page.goto('/stocks/APU');
   await page.locator('#chart').scrollIntoViewIfNeeded();
-  await expect(page.locator('#chart canvas').first()).toBeVisible();
+  // бодит ханшийн түүх 5+ өдөр болох хүртэл график биш тайлбар гарна
+  await expect(
+    page
+      .locator('#chart canvas')
+      .first()
+      .or(page.getByText('Бодит ханшийн түүх хуримтлагдаж байна')),
+  ).toBeVisible();
   const tip = page.getByRole('button', { name: /Үнэ\/Ашиг \(P\/E\): тайлбар/ });
   await tip.focus();
   await expect(page.getByRole('tooltip').filter({ hasText: 'Ханш ÷ EPS' })).toBeVisible();

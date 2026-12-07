@@ -132,7 +132,16 @@ export const priceBar = z.object({
   /** арилжааны дүн ₮ */
   val: z.number().nonnegative(),
 });
-export const priceHistoryFile = fileMeta.extend({ ticker, bars: z.array(priceBar) });
+export const priceHistoryFile = fileMeta.extend({
+  ticker,
+  bars: z.array(priceBar),
+  /** Бодит түүх эхэлсэн огноо (түүнээс өмнөх өгөгдөл байхгүй) */
+  historyStart: isoDate.optional(),
+  /** Эх сурвалжийн сүүлийн хаалтын ханш: арилжаа хийгдээгүй өдөр ч ханшийг мэдэхийн тулд */
+  lastClose: z
+    .object({ d: isoDate, c: z.number().positive(), prev: z.number().positive().optional() })
+    .optional(),
+});
 
 // ---------- Санхүүгийн тайлан ----------
 export const financialPeriod = z.object({

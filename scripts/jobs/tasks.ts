@@ -13,6 +13,8 @@ import {
   inflationFile,
   marketDaysFile,
   policyRateFile,
+  priceHistoryFile,
+  quotesFile,
   securitiesFile,
   type Disclosure,
   type Dividend,
@@ -56,6 +58,15 @@ import {
 import { z } from 'zod';
 import manualAliases from '../../config/aliases.json';
 import { join } from 'node:path';
+import { mkdir } from 'node:fs/promises';
+import { fetchMiCompanies, fetchMiTrades } from '../sources/marketinfo/fetch';
+import {
+  buildQuotes,
+  tradesByTicker,
+  updateHistory,
+  type MiCompanyFull,
+  type MiTradeFull,
+} from '../sources/marketinfo/prices';
 
 const nowIso = () => new Date().toISOString();
 /** ULAT огноо YYYY-MM-DD */
@@ -376,4 +387,47 @@ export async function taskTradingReports(
     remaining: Math.max(0, pending.length - batch.length),
   });
   return { changed: w.changed, records: days.length };
+}
+
+// ---------------- Хувьцааны ханш (marketinfo.mn) ----------------
+/**
+ * Хувьцаа бүрийн бодит ханш: quotes.json + өдрийн бар (data/prices/daily). Жишээ ханшийг орлоно.
+ * Нэвтрэлтгүй хоёр endpoint-оос л уншина (docs/data-sources.md §1a).
+ */
+export async function taskMarketinfoPrices(http: HttpClient): Promise<TaskResult> {
+  const fetchedAt = nowIso();
+  const [trades, companies] = [
+    (await fetchMiTrades(http)) as MiTradeFull[],
+    (await fetchMiCompanies(http)) as MiCompanyFull[],
+  ];
+  const securities = (await readJson(DATA_PATHS.securities, securitiesFile))?.securities ?? [];
+  const tickers = new Set(securities.filter((s) => s.kind === 'equity').map((s) => s.ticker));
+  if (!tickers.size) throw new Error('securities.json хоосон: ханш бичих хувьцааны жагсаалт алга');
+
+  const quotes = buildQuotes(trades, companies, tickers, fetchedAt);
+  if (quotes.quotes.length < 10)
+    throw new Error(`marketinfo: ердөө ${quotes.quotes.length} хувьцааны ханш ирлээ`);
+  let changed = (await writeJsonIfChanged(DATA_PATHS.quotes, quotes, quotesFile)).changed;
+
+  const traded = tradesByTicker(trades);
+  const bySymbol = new Map(companies.map((c) => [c.symbol.trim(), c]));
+  await mkdir(DATA_PATHS.pricesDir, { recursive: true });
+  let written = 0;
+  for (const ticker of tickers) {
+    const path = join(DATA_PATHS.pricesDir, `${ticker}.json`);
+    const existing = await readJson(path, priceHistoryFile);
+    const next = updateHistory(
+      existing,
+      ticker,
+      traded.get(ticker),
+      bySymbol.get(ticker),
+      fetchedAt,
+    );
+    if (!next) continue;
+    const w = await writeJsonIfChanged(path, next, priceHistoryFile);
+    changed ||= w.changed;
+    written++;
+  }
+  log.info('marketinfo prices', { quotes: quotes.quotes.length, traded: traded.size, written });
+  return { changed, records: quotes.quotes.length };
 }

@@ -237,7 +237,14 @@ const tradingStats = row
 
         <div class="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <DashCard id="chart" title="Ханш ба арилжааны дүн" meta={prices?.source}>
-            <PriceChart client:visible data={encodeBars(bars)} ticker={ticker} />
+            {bars.length >= 5 ? (
+              <PriceChart client:visible data={encodeBars(bars)} ticker={ticker} />
+            ) : (
+              <EmptyState
+                title="Бодит ханшийн түүх хуримтлагдаж байна"
+                description={`Ханшийг ${prices?.historyStart ?? 'өнөөдөр'}-өөс эхлэн арилжааны өдөр бүр цуглуулж байна (одоогоор ${bars.length} өдөр). 5-аас дээш өдөр болоход график гарна.`}
+              />
+            )}
           </DashCard>
 
           <DashCard id="trading" title="Арилжаа" meta="Хөрвөх чадвар">

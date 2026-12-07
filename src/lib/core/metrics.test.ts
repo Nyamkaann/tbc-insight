@@ -228,6 +228,23 @@ describe('computeMetrics', () => {
     expect(empty.illiquid).toBe(true);
     expect(empty.basis.ttm).toBeNull();
   });
+
+  it('uses the last close and leaves history-based figures unknown on a fresh real series', () => {
+    const m = computeMetrics({
+      bars: [{ d: '2026-12-01', o: 90, h: 95, l: 88, c: 92, v: 10, val: 920 }],
+      periods,
+      asOf: '2026-12-04',
+      thresholds: { minAvgValue30: 1e9, minTradedDaysPct90: 0.5 },
+      lastClose: { d: '2026-12-04', c: 100 },
+      historyStart: '2026-12-01',
+    });
+    expect(m.price).toBe(100);
+    expect(m.priceDate).toBe('2026-12-04');
+    expect(m.illiquid).toBe(false);
+    expect(m.avgValue30).toBeNull();
+    expect(m.high52).toBeNull();
+    expect(m.return6m).toBeNull();
+  });
 });
 
 describe('bestIndices', () => {

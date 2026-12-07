@@ -48,7 +48,7 @@ await main('compute', {
       const prices = await readJson(join(DATA_PATHS.pricesDir, f), priceHistoryFile);
       const fin = await readJson(join(DATA_PATHS.financialsDir, f), financialsFile);
       if (!prices) continue;
-      const last = prices.bars.at(-1)?.d;
+      const last = [prices.bars.at(-1)?.d, prices.lastClose?.d].filter(Boolean).sort().at(-1);
       if (last && last > asOf) asOf = last;
       loaded.push({ ticker, prices, fin });
     }
@@ -60,6 +60,8 @@ await main('compute', {
         asOf,
         thresholds: LIQUIDITY,
         holidays: HOLIDAYS,
+        lastClose: prices.lastClose ?? null,
+        historyStart: prices.historyStart ?? null,
       });
       rows.push({
         ticker,

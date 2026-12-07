@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 1782,
+      "d": "2026-12-07",
+      "h": 1784,
+      "l": 1780,
+      "o": 1780,
+      "v": 140,
+      "val": 249330
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 1782,
+    "d": "2026-12-07",
+    "prev": 1784
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "BAN"
+}

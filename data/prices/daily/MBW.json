@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 165,
+      "d": "2026-12-07",
+      "h": 165,
+      "l": 157.35,
+      "o": 160.02,
+      "v": 1191,
+      "val": 188447.59
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 165,
+    "d": "2026-12-07",
+    "prev": 162.91
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "MBW"
+}

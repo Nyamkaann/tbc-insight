@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 20.01,
+      "d": "2026-12-07",
+      "h": 21,
+      "l": 20,
+      "o": 20.4,
+      "v": 134373,
+      "val": 2689079.24
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 20.01,
+    "d": "2026-12-07",
+    "prev": 20.4
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "NEH"
+}

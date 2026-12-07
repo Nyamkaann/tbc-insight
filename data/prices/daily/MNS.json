@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 15100,
+      "d": "2026-12-07",
+      "h": 15100,
+      "l": 15100,
+      "o": 15100,
+      "v": 3,
+      "val": 45300
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 15100,
+    "d": "2026-12-07",
+    "prev": 15100
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "MNS"
+}

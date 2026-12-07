@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 16550,
+      "d": "2026-12-07",
+      "h": 16660,
+      "l": 16400,
+      "o": 16660,
+      "v": 136,
+      "val": 2256530
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 16550,
+    "d": "2026-12-07",
+    "prev": 16680
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "ERDN"
+}

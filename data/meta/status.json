@@ -14,15 +14,15 @@
       }
     },
     "compute": {
-      "lastRun": "2026-12-07T07:38:01.256Z",
-      "lastSuccess": "2026-12-07T07:38:01.256Z",
+      "lastRun": "2026-12-07T08:15:35.732Z",
+      "lastSuccess": "2026-12-07T08:15:35.732Z",
       "ok": true,
       "sources": {
         "backtest": {
-          "at": "2026-12-07T07:38:00.980Z",
+          "at": "2026-12-07T08:15:35.719Z",
           "changed": true,
           "ok": true,
-          "records": 60
+          "records": 0
         },
         "enrich-financials": {
           "at": "2026-12-07T07:36:52.664Z",
@@ -31,16 +31,16 @@
           "records": 24
         },
         "metrics": {
-          "at": "2026-12-07T07:38:00.507Z",
+          "at": "2026-12-07T08:15:35.472Z",
           "changed": true,
           "ok": true,
-          "records": 26
+          "records": 166
         },
         "scores": {
-          "at": "2026-12-07T07:38:00.923Z",
+          "at": "2026-12-07T08:15:35.680Z",
           "changed": true,
           "ok": true,
-          "records": 26
+          "records": 164
         }
       }
     },
@@ -72,6 +72,19 @@
           "changed": false,
           "ok": true,
           "records": 277
+        }
+      }
+    },
+    "prices": {
+      "lastRun": "2026-12-07T08:15:35.163Z",
+      "lastSuccess": "2026-12-07T08:15:35.163Z",
+      "ok": true,
+      "sources": {
+        "prices": {
+          "at": "2026-12-07T08:15:32.964Z",
+          "changed": true,
+          "ok": true,
+          "records": 166
         }
       }
     },

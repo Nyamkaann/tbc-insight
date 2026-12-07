@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 4400,
+      "d": "2026-12-07",
+      "h": 4400,
+      "l": 3490,
+      "o": 3490,
+      "v": 65,
+      "val": 254150
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 4400,
+    "d": "2026-12-07",
+    "prev": 3900
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "TNGR"
+}

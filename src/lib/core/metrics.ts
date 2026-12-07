@@ -251,11 +251,22 @@ export function computeMetrics(input: {
   asOf: string;
   thresholds: LiquidityThresholds;
   holidays?: readonly string[];
+  /** Эх сурвалжийн сүүлийн хаалтын ханш (сүүлийн бараас шинэ бол ханш болгон авна) */
+  lastClose?: { d: string; c: number; prev?: number } | null;
+  /** Бодит ханшийн түүх эхэлсэн огноо: цонх үүнээс өмнө эхэлбэл хөрвөх чадвар, 52 долоо хоног, өгөөжийг тооцохгүй */
+  historyStart?: string | null;
 }): StockMetrics {
-  const { bars, periods, asOf, thresholds, holidays = [] } = input;
-  const last = closeOnOrBefore(bars, asOf);
+  const { bars, periods, asOf, thresholds, holidays = [], historyStart = null } = input;
+  const bar = closeOnOrBefore(bars, asOf);
+  const lc = input.lastClose && input.lastClose.d <= asOf ? input.lastClose : null;
+  const last = lc && (!bar || lc.d > bar.d) ? { d: lc.d, c: lc.c } : bar;
   const prevBar = last ? closeOnOrBefore(bars, isoAdd(last.d, -1)) : null;
+  const prevClose = prevBar?.c ?? (lc && last?.d === lc.d ? (lc.prev ?? null) : null);
   const price = last?.c ?? null;
+  /** цонх [asOf − days, asOf] бүхэлдээ бодит түүхэнд багтаж байна уу */
+  const covered = (days: number) => !historyStart || historyStart <= isoAdd(asOf, -days);
+  /** Сүүлийн арилжаа цонхноос өмнө бол цонхонд арилжаа 0 гэдэг нь түүхгүй ч тодорхой */
+  const dormant = (days: number) => !!last && last.d < isoAdd(asOf, -days);
 
   const t = ttm(periods, asOf);
   const bal = latestBalance(periods, asOf);
@@ -263,21 +274,33 @@ export function computeMetrics(input: {
   const eps = safeDiv(t?.netIncome, shares);
   const bvps = safeDiv(bal?.totalEquity, shares);
   const dps = annualDps(periods, asOf);
-  const l30 = bars.length ? liquidity(bars, asOf, 30, holidays) : null;
-  const l90 = bars.length ? liquidity(bars, asOf, 90, holidays) : null;
-  const r52 = range52w(bars, asOf);
+  const none = { avgValue: 0, tradedDaysPct: 0 };
+  const l30 = dormant(45)
+    ? none
+    : bars.length && covered(45)
+      ? liquidity(bars, asOf, 30, holidays)
+      : null;
+  const l90 = dormant(130)
+    ? none
+    : bars.length && covered(130)
+      ? liquidity(bars, asOf, 90, holidays)
+      : null;
+  const r52 = covered(365) ? range52w(bars, asOf) : null;
   const equity = bal?.totalEquity ?? null;
 
+  // түүх хангалтгүй (historyStart шинэ) бол хөрвөх чадварыг "тодорхойгүй" гэж үзээд сул гэж тэмдэглэхгүй
+  const unknownLiquidity = !covered(130) && !dormant(130);
   const illiquid =
-    !l30 ||
-    !l90 ||
-    l30.avgValue < thresholds.minAvgValue30 ||
-    l90.tradedDaysPct < thresholds.minTradedDaysPct90;
+    !unknownLiquidity &&
+    (!l30 ||
+      !l90 ||
+      l30.avgValue < thresholds.minAvgValue30 ||
+      l90.tradedDaysPct < thresholds.minTradedDaysPct90);
 
   return {
     price,
     priceDate: last?.d ?? null,
-    change1d: last && prevBar ? last.c / prevBar.c - 1 : null,
+    change1d: last && prevClose ? last.c / prevClose - 1 : null,
     marketCap: price !== null && shares !== null ? price * shares : null,
     eps,
     epsGrowth: epsGrowth(periods, asOf),
@@ -296,8 +319,8 @@ export function computeMetrics(input: {
     tradedDaysPct90: l90?.tradedDaysPct ?? null,
     high52: r52?.high ?? null,
     low52: r52?.low ?? null,
-    return6m: periodReturn(bars, asOf, 6),
-    return12m: periodReturn(bars, asOf, 12),
+    return6m: covered(186) ? periodReturn(bars, asOf, 6) : null,
+    return12m: covered(366) ? periodReturn(bars, asOf, 12) : null,
     illiquid,
     basis: {
       ttm: t?.basis ?? null,

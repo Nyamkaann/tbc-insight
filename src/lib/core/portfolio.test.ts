@@ -98,6 +98,13 @@ describe('buildPortfolio', () => {
     expect(r.picks[0]!.reasons).toContain('value');
   });
 
+  it('keeps stocks whose liquidity is not known yet and warns', () => {
+    const fresh = pool.map((x) => ({ ...x, avgValue30: null, tradedDaysPct90: null }));
+    const r = buildPortfolio(fresh, req);
+    expect(r.picks.map((p) => p.ticker)).toContain('ILL');
+    expect(r.warnings.some((w) => /түүх хараахан бүрдээгүй/.test(w))).toBe(true);
+  });
+
   it('excludes sectors and warns when too few stocks', () => {
     const r = buildPortfolio(pool, { ...req, excludeSectors: ['Банк'] });
     expect(r.picks).toEqual([]);

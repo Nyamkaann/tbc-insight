@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 516.74,
+      "d": "2026-12-07",
+      "h": 518.5,
+      "l": 515,
+      "o": 515.2,
+      "v": 23543,
+      "val": 12150387.42
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 516.74,
+    "d": "2026-12-07",
+    "prev": 514.28
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "QPAY"
+}

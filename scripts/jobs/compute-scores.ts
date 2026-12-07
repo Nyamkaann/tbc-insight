@@ -3,7 +3,7 @@
  * Шөнө бүр compute-metrics-ийн дараа ажиллана. Look-ahead bias: сонголт бүрт asOf-оос өмнөх өгөгдөл.
  */
 import { join } from 'node:path';
-import { readdir } from 'node:fs/promises';
+import { readdir, rm } from 'node:fs/promises';
 import { HOLIDAYS } from '../../config/market';
 import { BACKTEST, LIQUIDITY, PORTFOLIO_CONSTRAINTS, RISK_PROFILES } from '../../config/scoring';
 import {
@@ -48,10 +48,13 @@ async function loadUniverse(): Promise<{
   for (const f of files) {
     const ticker = f.replace(/\.json$/, '');
     const prices = await readJson(join(DATA_PATHS.pricesDir, f), priceHistoryFile);
-    if (!prices || prices.bars.length === 0) continue;
+    if (!prices || (prices.bars.length === 0 && !prices.lastClose)) continue;
     const financials = await readJson(join(DATA_PATHS.financialsDir, f), financialsFile);
-    sample ||= prices.sample === true || financials?.sample === true;
-    if (prices.bars.at(-1)!.d > asOf) asOf = prices.bars.at(-1)!.d;
+    // Жишээ санхүүгийн тайлантай хувьцааг (Голомт гэх мэт) оноо, багцад оруулахгүй: худал тоогоор сонгогдоно
+    if (financials?.sample === true) continue;
+    sample ||= prices.sample === true;
+    const last = [prices.bars.at(-1)?.d, prices.lastClose?.d].filter(Boolean).sort().at(-1);
+    if (last && last > asOf) asOf = last;
     stocks.push({
       ticker,
       sector: sectors[ticker] ?? null,
@@ -100,13 +103,18 @@ await main('compute', {
     const { stocks, names, sample, asOf } = await loadUniverse();
     const profile = RISK_PROFILES[BACKTEST.profile];
     const allDays = [...new Set(stocks.flatMap((s) => s.prices.bars.map((b) => b.d)))].sort();
-    const start = new Date(`${allDays[0]}T00:00:00Z`);
+    const start = new Date(`${allDays[0] ?? '1970-01-01'}T00:00:00Z`);
     start.setUTCMonth(start.getUTCMonth() + BACKTEST.warmupMonths);
     const dates = firstTradingDayOfMonths(
       allDays.filter((d) => d >= start.toISOString().slice(0, 10)),
     );
     if (dates.at(-1) !== allDays.at(-1)) dates.push(allDays.at(-1)!);
-    if (dates.length < 3) throw new Error('Backtest хийх хангалттай түүх алга');
+    if (allDays.length === 0 || dates.length < 3) {
+      // Бодит ханшийн түүх хуримтлагдаж байна (marketinfo-оос өдөр бүр). Хуучин (жишээ) backtest-ийг
+      // бодит мэт харуулахгүйн тулд устгана. Хуудас нь "түүх хуримтлагдаж байна" гэж харуулна.
+      await rm(DATA_PATHS.backtest, { force: true });
+      return { changed: true, records: 0 };
+    }
 
     const byTicker = new Map(stocks.map((s) => [s.ticker, s]));
     const priceAt = (t: string, d: string) =>

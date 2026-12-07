@@ -91,6 +91,13 @@ const statRows = bt
       />
     )}
 
+    {!bt && (
+      <EmptyState
+        title="Backtest: бодит ханшийн түүх хуримтлагдаж байна"
+        description={`Хувьцааны бодит ханшийг өдөр бүр цуглуулж эхэлсэн. ${BACKTEST.warmupMonths} сарын суурь түүх болон түүнээс хойших хэдэн сар бүрдсэний дараа backtest автоматаар гарна.`}
+      />
+    )}
+
     {bt && (
       <section class="glass cv-auto rounded-xl p-4" aria-labelledby="backtest-title">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">

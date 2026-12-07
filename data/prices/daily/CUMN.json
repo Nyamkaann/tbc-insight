@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 270.97,
+      "d": "2026-12-07",
+      "h": 276.9,
+      "l": 270,
+      "o": 275,
+      "v": 43001,
+      "val": 11763007.65
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 270.97,
+    "d": "2026-12-07",
+    "prev": 275.01
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "CUMN"
+}

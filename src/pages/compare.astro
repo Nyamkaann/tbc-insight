@@ -20,19 +20,23 @@ const data = metrics
   : null;
 const dividends = loadDividends();
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pricesSample = loadPrices('APU')?.sample === true;
+const finSample = (metrics?.rows ?? [])
+  .filter((r) => r.sample && loadFinancials(r.ticker)?.sample)
+  .map((r) => r.ticker);
 const sources = [
   {
-    name: 'Ханш (хаалт, OHLCV)',
+    name: 'Ханш (хаалт, OHLCV) · marketinfo.mn',
     what: 'Үнэлгээ, P/E, P/B, өгөөж',
-    status: metrics?.sample ? 'Жишээ' : 'Автомат',
-    sample: !!metrics?.sample,
+    status: pricesSample ? 'Жишээ' : 'Автомат',
+    sample: pricesSample,
     last: metrics?.asOf ?? '—',
   },
   {
     name: 'Санхүүгийн тайлан',
     what: 'Ашиг, ROE, маржин, өр',
-    status: metrics?.sample ? 'Жишээ' : 'Автомат',
-    sample: !!metrics?.sample,
+    status: finSample.length ? `Жишээ: ${finSample.join(', ')}` : 'Автомат',
+    sample: finSample.length > 0,
     last: metrics?.asOf ?? '—',
   },
   {
@@ -50,9 +54,15 @@ const sources = [
   description="2–5 хувьцааг олон жилийн үзүүлэлтээр зэрэгцүүлж харьцуулах."
 >
   <div class="space-y-6">
-    {metrics?.sample && (
+    {(pricesSample || finSample.length > 0) && (
       <div class="flex justify-end">
-        <SampleTag label="Ханш, P/E, P/B: жишээ өгөгдөл" />
+        <SampleTag
+          label={
+            pricesSample
+              ? 'Ханш, P/E, P/B: жишээ өгөгдөл'
+              : `${finSample.join(', ')} санхүүгийн тайлан: жишээ өгөгдөл`
+          }
+        />
       </div>
     )}
     {data && data.companies.length ? (

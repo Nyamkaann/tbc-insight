@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 158.4,
+      "d": "2026-12-07",
+      "h": 158.4,
+      "l": 158.4,
+      "o": 158.4,
+      "v": 7,
+      "val": 1108.8
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 158.4,
+    "d": "2026-12-07",
+    "prev": 160
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "AIG"
+}

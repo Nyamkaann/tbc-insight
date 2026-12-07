@@ -108,13 +108,19 @@ export function buildPortfolio(
   const eligible = candidates
     .filter((x) => x.price !== null && x.price > 0)
     .filter((x) => !excluded.has(x.sector ?? UNKNOWN_SECTOR))
+    // null = бодит ханшийн түүх хараахан бүрдээгүй (хөрвөх чадвар тодорхойгүй): хасахгүй, анхааруулна
     .filter(
       (x) =>
-        (x.avgValue30 ?? 0) >= liq.minAvgValue30 &&
-        (x.tradedDaysPct90 ?? 0) >= liq.minTradedDaysPct90,
+        (x.avgValue30 === null && x.tradedDaysPct90 === null) ||
+        ((x.avgValue30 ?? 0) >= liq.minAvgValue30 &&
+          (x.tradedDaysPct90 ?? 0) >= liq.minTradedDaysPct90),
     )
     .map((x) => ({ ...x, score: compositeScore(x.factors, req.weights) }))
     .sort((a, b) => b.score - a.score || a.ticker.localeCompare(b.ticker));
+  if (eligible.some((x) => x.avgValue30 === null && x.tradedDaysPct90 === null))
+    warnings.push(
+      'Зарим хувьцааны хөрвөх чадварыг тооцох ханшийн түүх хараахан бүрдээгүй тул хөрвөх чадварын шүүлтүүрийг тэдгээрт түр хэрэглээгүй.',
+    );
 
   // Салбар тус бүрээс хэт олныг сонгохгүй (салбарын 40%-ийн хязгаарт багтах)
   const perSector = Math.max(1, Math.floor(c.maxSectorWeight / (1 / c.maxStocks)));

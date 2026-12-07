@@ -23,6 +23,7 @@
     "scrape:daily": "tsx scripts/jobs/daily.ts; s=$?; tsx scripts/jobs/compute-metrics.ts && tsx scripts/jobs/compute-scores.ts && exit $s",
     "scrape:weekly": "tsx scripts/jobs/weekly.ts",
     "scrape:monthly": "tsx scripts/jobs/monthly.ts",
+    "scrape:prices": "tsx scripts/jobs/prices.ts && tsx scripts/jobs/compute-metrics.ts && tsx scripts/jobs/compute-scores.ts",
     "typecheck:scripts": "tsc --noEmit -p tsconfig.scripts.json",
     "seed:sample": "tsx scripts/seed/generate-sample.ts",
     "compute:metrics": "tsx scripts/jobs/compute-metrics.ts",

@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 490,
+      "d": "2026-12-07",
+      "h": 490,
+      "l": 490,
+      "o": 490,
+      "v": 31,
+      "val": 15190
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 490,
+    "d": "2026-12-07",
+    "prev": 490
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "ALI"
+}

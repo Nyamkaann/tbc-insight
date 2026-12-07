@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 150.31,
+      "d": "2026-12-07",
+      "h": 155,
+      "l": 150,
+      "o": 150.01,
+      "v": 5303,
+      "val": 796997.07
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 150.31,
+    "d": "2026-12-07",
+    "prev": 154
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "SEND"
+}

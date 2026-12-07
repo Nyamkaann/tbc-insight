@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 8800,
+      "d": "2026-12-07",
+      "h": 8800,
+      "l": 8800,
+      "o": 8800,
+      "v": 25,
+      "val": 220000
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 8800,
+    "d": "2026-12-07",
+    "prev": 9300
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "MNH"
+}

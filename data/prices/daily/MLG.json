@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 179.26,
+      "d": "2026-12-07",
+      "h": 180.79,
+      "l": 175.02,
+      "o": 180,
+      "v": 30774,
+      "val": 5515445.26
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 179.26,
+    "d": "2026-12-07",
+    "prev": 180.97
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "MLG"
+}

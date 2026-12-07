@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 75.87,
+      "d": "2026-12-07",
+      "h": 76,
+      "l": 75.3,
+      "o": 75.9,
+      "v": 32552,
+      "val": 2467695.71
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 75.87,
+    "d": "2026-12-07",
+    "prev": 76.55
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "MFC"
+}

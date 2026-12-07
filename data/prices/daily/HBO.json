@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 47.99,
+      "d": "2026-12-07",
+      "h": 47.99,
+      "l": 47.15,
+      "o": 47.2,
+      "v": 262,
+      "val": 12357.51
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 47.99,
+    "d": "2026-12-07",
+    "prev": 48.92
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "HBO"
+}

@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 67.13,
+      "d": "2026-12-07",
+      "h": 68,
+      "l": 65.01,
+      "o": 68,
+      "v": 1948,
+      "val": 130765
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 67.13,
+    "d": "2026-12-07",
+    "prev": 69
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "JTB"
+}

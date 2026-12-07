@@ -46,13 +46,16 @@ export function scoringInputFor(
     })
   | null {
   const bar = closeOnOrBefore(s.prices.bars, asOf);
-  if (!bar) return null;
+  const lastClose = s.prices.lastClose && s.prices.lastClose.d <= asOf ? s.prices.lastClose : null;
+  if (!bar && !lastClose) return null;
   const m = computeMetrics({
     bars: s.prices.bars,
     periods: s.financials?.periods ?? [],
     asOf,
     thresholds,
     holidays,
+    lastClose,
+    historyStart: s.prices.historyStart ?? null,
   });
   const price = m.price;
 

@@ -1,0 +1,23 @@
+{
+  "bars": [
+    {
+      "c": 800,
+      "d": "2026-12-07",
+      "h": 800,
+      "l": 800,
+      "o": 800,
+      "v": 462,
+      "val": 369600
+    }
+  ],
+  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "historyStart": "2026-12-07",
+  "lastClose": {
+    "c": 800,
+    "d": "2026-12-07",
+    "prev": 804.56
+  },
+  "source": "Marketinfo.mn (MSE арилжаа)",
+  "sourceUrl": "https://marketinfo.mn",
+  "ticker": "TGI"
+}
