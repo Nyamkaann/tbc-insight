@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-08",
-  "generatedAt": "2026-12-08T06:43:07.787Z",
+  "generatedAt": "2026-12-08T16:59:39.292Z",
   "rows": [
     {
       "avgValue30": null,
@@ -2575,7 +2575,7 @@
         "momentum"
       ],
       "name": "Мандал Ирээдүйн Өсөлт",
-      "price": 1300,
+      "price": 1330,
       "sector": null,
       "ticker": "MFG",
       "tradedDaysPct90": null
@@ -4178,7 +4178,7 @@
         "momentum"
       ],
       "name": "Үндэсний хувьчлалын сан",
-      "price": 92.83,
+      "price": 93.99,
       "sector": null,
       "ticker": "XOC",
       "tradedDaysPct90": null
