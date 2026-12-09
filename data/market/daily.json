@@ -108126,9 +108126,57 @@
         "value": 67936.09
       },
       "totalTurnover": 15171099302
+    },
+    {
+      "date": "2026-12-09",
+      "equity": {
+        "advancers": 17,
+        "companies": 49,
+        "decliners": 26,
+        "turnover": 592477901,
+        "unchanged": 6,
+        "volume": 653473
+      },
+      "gainers": [
+        {
+          "changePct": 0.0531,
+          "ticker": "ITLS"
+        },
+        {
+          "changePct": 0.0417,
+          "ticker": "MIE"
+        },
+        {
+          "changePct": 0.0228,
+          "ticker": "MNDL"
+        }
+      ],
+      "losers": [
+        {
+          "changePct": -0.1304,
+          "ticker": "DAH"
+        },
+        {
+          "changePct": -0.056,
+          "ticker": "NEH"
+        },
+        {
+          "changePct": -0.046,
+          "ticker": "BAN"
+        }
+      ],
+      "marketCap": 16988040353026,
+      "mseAll": null,
+      "publishedAt": "2026-12-09",
+      "sourceUrl": "https://mse.mn/news/12-dugaar-saryn-9-ny-odriin-ariljaany-medee",
+      "top20": {
+        "changePct": 0.0023,
+        "value": 68089.41
+      },
+      "totalTurnover": 10508686494
     }
   ],
-  "fetchedAt": "2026-12-08T16:59:34.228Z",
+  "fetchedAt": "2026-12-09T19:15:12.375Z",
   "source": "Монголын хөрөнгийн бирж",
   "sourceUrl": "https://mse.mn/sitemap.xml"
 }
