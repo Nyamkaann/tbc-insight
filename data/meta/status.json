@@ -14,12 +14,12 @@
       }
     },
     "compute": {
-      "lastRun": "2026-12-08T21:44:12.204Z",
-      "lastSuccess": "2026-12-08T21:44:12.204Z",
+      "lastRun": "2026-12-09T04:39:23.922Z",
+      "lastSuccess": "2026-12-09T04:39:23.922Z",
       "ok": true,
       "sources": {
         "backtest": {
-          "at": "2026-12-08T21:44:12.164Z",
+          "at": "2026-12-09T04:39:23.873Z",
           "changed": true,
           "ok": true,
           "records": 0
@@ -31,13 +31,13 @@
           "records": 24
         },
         "metrics": {
-          "at": "2026-12-08T21:44:11.634Z",
+          "at": "2026-12-09T04:39:23.206Z",
           "changed": true,
           "ok": true,
           "records": 166
         },
         "scores": {
-          "at": "2026-12-08T21:44:12.053Z",
+          "at": "2026-12-09T04:39:23.734Z",
           "changed": true,
           "ok": true,
           "records": 164
@@ -45,42 +45,42 @@
       }
     },
     "daily": {
-      "lastRun": "2026-12-08T21:44:11.325Z",
-      "lastSuccess": "2026-12-08T21:44:11.325Z",
+      "lastRun": "2026-12-09T04:39:22.832Z",
+      "lastSuccess": "2026-12-09T04:39:22.832Z",
       "ok": true,
       "sources": {
         "disclosures": {
-          "at": "2026-12-08T21:44:02.410Z",
+          "at": "2026-12-09T04:39:15.153Z",
           "changed": false,
           "ok": true,
           "records": 2213
         },
         "dividends": {
-          "at": "2026-12-08T21:44:04.322Z",
+          "at": "2026-12-09T04:39:17.060Z",
           "changed": false,
           "ok": true,
           "records": 319
         },
         "fx": {
-          "at": "2026-12-08T21:43:59.839Z",
+          "at": "2026-12-09T04:39:12.674Z",
           "changed": false,
           "ok": true,
           "records": 2168
         },
         "market": {
-          "at": "2026-12-08T21:44:06.670Z",
+          "at": "2026-12-09T04:39:19.560Z",
           "changed": false,
           "ok": true,
           "records": 2704
         },
         "prices": {
-          "at": "2026-12-08T21:44:07.310Z",
-          "changed": false,
+          "at": "2026-12-09T04:39:20.254Z",
+          "changed": true,
           "ok": true,
           "records": 166
         },
         "securities": {
-          "at": "2026-12-08T21:44:01.008Z",
+          "at": "2026-12-09T04:39:13.737Z",
           "changed": false,
           "ok": true,
           "records": 277
@@ -101,12 +101,12 @@
       }
     },
     "reviews": {
-      "lastRun": "2026-12-08T21:44:12.723Z",
-      "lastSuccess": "2026-12-08T21:44:12.723Z",
+      "lastRun": "2026-12-09T04:39:24.543Z",
+      "lastSuccess": "2026-12-09T04:39:24.543Z",
       "ok": true,
       "sources": {
         "weekly": {
-          "at": "2026-12-08T21:44:12.511Z",
+          "at": "2026-12-09T04:39:24.286Z",
           "changed": false,
           "ok": true,
           "records": 0
