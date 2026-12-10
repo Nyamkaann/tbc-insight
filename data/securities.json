@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T08:23:20.276Z",
+  "fetchedAt": "2026-12-10T08:47:29.367Z",
   "securities": [
     {
       "aliases": [
@@ -2865,6 +2865,28 @@
       "kind": "bond",
       "name": "BD-02/12/29-A0434-11.729 - ЗГЭБ-Д-156-564",
       "openMseId": 1386,
+      "sector": null,
+      "ticker": "ZGEB"
+    },
+    {
+      "aliases": [
+        "bd 09 12 28 a0435 10 736 згэб д 104 565",
+        "bd 02 12 29 a0434 11 729 згэб д 156 564"
+      ],
+      "kind": "bond",
+      "name": "BD-09/12/28-A0435-10.736 - ЗГЭБ-Д-104-565",
+      "openMseId": 1387,
+      "sector": null,
+      "ticker": "ZGEB"
+    },
+    {
+      "aliases": [
+        "bd 09 12 31 a0436 14 045 згэб д 260 566",
+        "bd 02 12 29 a0434 11 729 згэб д 156 564"
+      ],
+      "kind": "bond",
+      "name": "BD-09/12/31-A0436-14.045 - ЗГЭБ-Д-260-566",
+      "openMseId": 1388,
       "sector": null,
       "ticker": "ZGEB"
     }

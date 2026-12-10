@@ -21,12 +21,11 @@
       "val": 1551258
     }
   ],
-  "fetchedAt": "2026-12-09T19:15:12.572Z",
+  "fetchedAt": "2026-12-10T08:47:37.118Z",
   "historyStart": "2026-12-07",
   "lastClose": {
     "c": 1700,
-    "d": "2026-12-09",
-    "prev": 1782
+    "d": "2026-12-09"
   },
   "source": "Marketinfo.mn (MSE арилжаа)",
   "sourceUrl": "https://marketinfo.mn",
