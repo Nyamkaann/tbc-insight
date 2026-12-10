@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-09T19:15:12.547Z",
+  "fetchedAt": "2026-12-10T21:11:00.261Z",
   "name": "MSE TOP-20",
   "series": [
     {
@@ -8617,8 +8617,12 @@
     {
       "d": "2026-12-09",
       "value": 68089.41
+    },
+    {
+      "d": "2026-12-10",
+      "value": 67986.97
     }
   ],
   "source": "Монголын хөрөнгийн бирж",
-  "sourceUrl": "https://mse.mn/news/12-dugaar-saryn-9-ny-odriin-ariljaany-medee"
+  "sourceUrl": "https://mse.mn/news/12-dugaar-saryn-10-nii-odriin-ariljaany-medee"
 }
