@@ -1,373 +1,535 @@
 {
-  "asOf": "2026-12-11T02:58:53.000Z",
-  "fetchedAt": "2026-12-11T03:00:59.816Z",
+  "asOf": "2026-12-11T04:59:47.000Z",
+  "fetchedAt": "2026-12-11T10:04:36.243Z",
   "quotes": [
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 277,
+      "change": 0,
+      "changePct": 0,
+      "prevClose": 260,
       "price": 260,
       "ticker": "BUK",
-      "value": 0,
-      "volume": 0
+      "value": 1040,
+      "volume": 4
     },
     {
-      "change": null,
-      "changePct": null,
+      "change": 0,
+      "changePct": 0,
       "prevClose": 1000,
       "price": 1000,
       "ticker": "SOH",
-      "value": 0,
-      "volume": 0
+      "value": 156000,
+      "volume": 156
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 66.06,
-      "price": 66.12,
+      "change": 2.8699999999999903,
+      "changePct": 0.04340592861463999,
+      "prevClose": 66.12,
+      "price": 68.99,
       "ticker": "JTB",
-      "value": 0,
-      "volume": 0
+      "value": 366019.2,
+      "volume": 5580
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 2090,
-      "price": 2100,
+      "change": 49,
+      "changePct": 0.023333333333333428,
+      "prevClose": 2100,
+      "price": 2149,
       "ticker": "KHAN",
-      "value": 0,
-      "volume": 0
+      "value": 83299391,
+      "volume": 39431
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 11170,
-      "price": 11510,
+      "change": -180,
+      "changePct": -0.0156385751520417,
+      "prevClose": 11510,
+      "price": 11330,
       "ticker": "TDB",
-      "value": 0,
-      "volume": 0
+      "value": 75925740,
+      "volume": 6674
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 1424,
-      "price": 1423,
+      "change": -5,
+      "changePct": -0.0035137034434293835,
+      "prevClose": 1423,
+      "price": 1418,
       "ticker": "XAC",
-      "value": 0,
-      "volume": 0
+      "value": 12686615,
+      "volume": 8936
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 164.99,
-      "price": 161.89,
+      "change": 3.1000000000000227,
+      "changePct": 0.019148804743962078,
+      "prevClose": 161.89,
+      "price": 164.99,
       "ticker": "MBW",
-      "value": 0,
-      "volume": 0
+      "value": 12044.27,
+      "volume": 73
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 676.83,
-      "price": 679.88,
+      "change": -12.259999999999991,
+      "changePct": -0.01803259398717416,
+      "prevClose": 679.88,
+      "price": 667.62,
       "ticker": "SBM",
-      "value": 0,
-      "volume": 0
+      "value": 15836047.71,
+      "volume": 23498
     },
     {
-      "change": null,
-      "changePct": null,
+      "change": -1,
+      "changePct": -0.0008006405124099114,
       "prevClose": 1249,
-      "price": 1249,
+      "price": 1248,
       "ticker": "GLMT",
-      "value": 0,
-      "volume": 0
+      "value": 58579376,
+      "volume": 46986
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 35.17,
-      "price": 35.25,
+      "change": 0,
+      "changePct": 0,
+      "prevClose": 92000,
+      "price": 92000,
+      "ticker": "HRD",
+      "value": 10580000,
+      "volume": 115
+    },
+    {
+      "change": 0,
+      "changePct": 0,
+      "prevClose": 16000,
+      "price": 16000,
+      "ticker": "DAH",
+      "value": 480000,
+      "volume": 30
+    },
+    {
+      "change": -0.010000000000001563,
+      "changePct": -0.0003571428571429447,
+      "prevClose": 28,
+      "price": 27.99,
+      "ticker": "MRX",
+      "value": 5094.18,
+      "volume": 182
+    },
+    {
+      "change": -0.10000000000000142,
+      "changePct": -0.0028368794326241176,
+      "prevClose": 35.25,
+      "price": 35.15,
       "ticker": "RMC",
-      "value": 0,
-      "volume": 0
+      "value": 8789768,
+      "volume": 250064
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 178.99,
-      "price": 171.13,
+      "change": -1,
+      "changePct": -0.010000000000000009,
+      "prevClose": 100,
+      "price": 99,
+      "ticker": "ETR",
+      "value": 4950,
+      "volume": 50
+    },
+    {
+      "change": 7.860000000000014,
+      "changePct": 0.045929994740840474,
+      "prevClose": 171.13,
+      "price": 178.99,
       "ticker": "MLG",
-      "value": 0,
-      "volume": 0
+      "value": 6868310.06,
+      "volume": 38373
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 16470,
-      "price": 16480,
+      "change": -70,
+      "changePct": -0.0042475728155340065,
+      "prevClose": 16480,
+      "price": 16410,
       "ticker": "ERDN",
-      "value": 0,
-      "volume": 0
+      "value": 11785750,
+      "volume": 718
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 60450,
-      "price": 59900,
+      "change": 50,
+      "changePct": 0.0008347245409014992,
+      "prevClose": 59900,
+      "price": 59950,
       "ticker": "TTL",
-      "value": 0,
-      "volume": 0
+      "value": 15608050,
+      "volume": 260
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 589.33,
-      "price": 590,
+      "change": 0,
+      "changePct": 0,
+      "prevClose": 2550,
+      "price": 2550,
+      "ticker": "SHV",
+      "value": 127500,
+      "volume": 50
+    },
+    {
+      "change": 0,
+      "changePct": 0,
+      "prevClose": 390,
+      "price": 390,
+      "ticker": "ADL",
+      "value": 17940,
+      "volume": 46
+    },
+    {
+      "change": -49.82000000000005,
+      "changePct": -0.0553555555555556,
+      "prevClose": 900,
+      "price": 850.18,
+      "ticker": "SHG",
+      "value": 4705750,
+      "volume": 5535
+    },
+    {
+      "change": 84,
+      "changePct": 0.049411764705882266,
+      "prevClose": 1700,
+      "price": 1784,
+      "ticker": "BAN",
+      "value": 18784,
+      "volume": 11
+    },
+    {
+      "change": 2.9000000000000057,
+      "changePct": 0.018308080808080884,
+      "prevClose": 158.4,
+      "price": 161.3,
+      "ticker": "AIG",
+      "value": 322.59,
+      "volume": 2
+    },
+    {
+      "change": 0,
+      "changePct": 0,
+      "prevClose": 48,
+      "price": 48,
+      "ticker": "JLT",
+      "value": 480,
+      "volume": 10
+    },
+    {
+      "change": -10,
+      "changePct": -0.016949152542372836,
+      "prevClose": 590,
+      "price": 580,
       "ticker": "MNP",
-      "value": 0,
-      "volume": 0
+      "value": 1008838.9,
+      "volume": 1734
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 16.67,
+      "change": 0,
+      "changePct": 0,
+      "prevClose": 16.9,
       "price": 16.9,
       "ticker": "MBG",
-      "value": 0,
-      "volume": 0
+      "value": 1926.6,
+      "volume": 114
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 20.21,
-      "price": 20.34,
+      "change": 0.21000000000000085,
+      "changePct": 0.010324483775811188,
+      "prevClose": 20.34,
+      "price": 20.55,
       "ticker": "NEH",
-      "value": 0,
-      "volume": 0
+      "value": 560491.57,
+      "volume": 27758
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 298.72,
-      "price": 298.09,
+      "change": 1.8800000000000523,
+      "changePct": 0.0063068200878930725,
+      "prevClose": 298.09,
+      "price": 299.97,
       "ticker": "GOV",
-      "value": 0,
-      "volume": 0
+      "value": 1260179.84,
+      "volume": 4239
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 275,
-      "price": 274.11,
+      "change": 0.7899999999999636,
+      "changePct": 0.0028820546495931243,
+      "prevClose": 274.11,
+      "price": 274.9,
       "ticker": "CUMN",
-      "value": 0,
-      "volume": 0
+      "value": 860043.6,
+      "volume": 3129
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 484.9,
-      "price": 488.59,
+      "change": -2.42999999999995,
+      "changePct": -0.004973495159540597,
+      "prevClose": 488.59,
+      "price": 486.16,
       "ticker": "TUM",
-      "value": 0,
-      "volume": 0
+      "value": 18648259.99,
+      "volume": 38495
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 75.02,
-      "price": 75.18,
+      "change": 0.6599999999999966,
+      "changePct": 0.00877893056663992,
+      "prevClose": 75.18,
+      "price": 75.84,
       "ticker": "MFC",
-      "value": 0,
-      "volume": 0
+      "value": 7635253.75,
+      "volume": 101122
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 34.5,
-      "price": 34,
+      "change": -0.7700000000000031,
+      "changePct": -0.022647058823529465,
+      "prevClose": 34,
+      "price": 33.23,
       "ticker": "GAZR",
-      "value": 0,
-      "volume": 0
+      "value": 6282997.37,
+      "volume": 188321
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 290,
-      "price": 293.51,
+      "change": 1.4800000000000182,
+      "changePct": 0.005042417634833596,
+      "prevClose": 293.51,
+      "price": 294.99,
       "ticker": "MGLA",
-      "value": 0,
-      "volume": 0
+      "value": 2359.92,
+      "volume": 8
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 1080,
-      "price": 1082,
+      "change": 2000,
+      "changePct": 0.0714285714285714,
+      "prevClose": 28000,
+      "price": 30000,
+      "ticker": "TCK",
+      "value": 6600000,
+      "volume": 220
+    },
+    {
+      "change": -12,
+      "changePct": -0.011090573012939031,
+      "prevClose": 1082,
+      "price": 1070,
       "ticker": "APU",
-      "value": 0,
-      "volume": 0
+      "value": 28204967,
+      "volume": 26170
     },
     {
-      "change": null,
-      "changePct": null,
+      "change": -700,
+      "changePct": -0.1228070175438597,
       "prevClose": 5700,
-      "price": 5700,
+      "price": 5000,
       "ticker": "MMX",
-      "value": 0,
-      "volume": 0
+      "value": 393425,
+      "volume": 76
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 608.44,
-      "price": 607.96,
+      "change": -0.5199999999999818,
+      "changePct": -0.0008553194289098176,
+      "prevClose": 607.96,
+      "price": 607.44,
       "ticker": "SUU",
-      "value": 0,
-      "volume": 0
+      "value": 1772224.42,
+      "volume": 2915
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 88.51,
-      "price": 90.76,
+      "change": 3.4299999999999926,
+      "changePct": 0.03779197884530627,
+      "prevClose": 90.76,
+      "price": 94.19,
       "ticker": "MNDL",
-      "value": 0,
-      "volume": 0
+      "value": 16790836.9,
+      "volume": 178800
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 647.72,
-      "price": 654.88,
+      "change": 7.389999999999986,
+      "changePct": 0.011284510139262238,
+      "prevClose": 654.88,
+      "price": 662.27,
       "ticker": "AIC",
-      "value": 0,
-      "volume": 0
+      "value": 1534477.07,
+      "volume": 2321
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 111,
-      "price": 111.19,
+      "change": 2.7900000000000063,
+      "changePct": 0.02509218454897022,
+      "prevClose": 111.19,
+      "price": 113.98,
       "ticker": "BODI",
-      "value": 0,
-      "volume": 0
+      "value": 1139.86,
+      "volume": 10
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 800.19,
-      "price": 807.76,
+      "change": 3.240000000000009,
+      "changePct": 0.004011092403684247,
+      "prevClose": 807.76,
+      "price": 811,
       "ticker": "TGI",
-      "value": 0,
-      "volume": 0
+      "value": 1841054,
+      "volume": 2272
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 4050,
-      "price": 4100,
-      "ticker": "AHH",
-      "value": 0,
-      "volume": 0
+      "change": -150,
+      "changePct": -0.03191489361702127,
+      "prevClose": 4700,
+      "price": 4550,
+      "ticker": "EER",
+      "value": 18200,
+      "volume": 4
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 1499,
+      "change": 0,
+      "changePct": 0,
+      "prevClose": 1470,
       "price": 1470,
       "ticker": "BDS",
-      "value": 0,
-      "volume": 0
+      "value": 79940,
+      "volume": 55
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 415.4,
-      "price": 413.56,
+      "change": 0.9900000000000091,
+      "changePct": 0.002393848534674614,
+      "prevClose": 413.56,
+      "price": 414.55,
       "ticker": "MSE",
-      "value": 0,
-      "volume": 0
+      "value": 18204519.07,
+      "volume": 43905
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 150.27,
-      "price": 154.99,
+      "change": -0.75,
+      "changePct": -0.004839021872378835,
+      "prevClose": 154.99,
+      "price": 154.24,
       "ticker": "SEND",
-      "value": 0,
-      "volume": 0
+      "value": 96705.56,
+      "volume": 627
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 166.93,
-      "price": 166.2,
+      "change": 1.8200000000000216,
+      "changePct": 0.010950661853189159,
+      "prevClose": 166.2,
+      "price": 168.02,
       "ticker": "LEND",
-      "value": 0,
-      "volume": 0
+      "value": 11166107.48,
+      "volume": 66723
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 810.71,
-      "price": 813.88,
+      "change": -3.8799999999999955,
+      "changePct": -0.0047672875608197884,
+      "prevClose": 813.88,
+      "price": 810,
       "ticker": "INV",
-      "value": 0,
-      "volume": 0
+      "value": 891032,
+      "volume": 1101
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 101.88,
-      "price": 101.68,
+      "change": -0.14000000000000057,
+      "changePct": -0.0013768686073957204,
+      "prevClose": 101.68,
+      "price": 101.54,
       "ticker": "ADB",
-      "value": 0,
-      "volume": 0
+      "value": 6662949.46,
+      "volume": 65463
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 3009,
-      "price": 3000,
-      "ticker": "UID",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 238.11,
-      "price": 240,
+      "change": -0.4900000000000091,
+      "changePct": -0.0020416666666667194,
+      "prevClose": 240,
+      "price": 239.51,
       "ticker": "HRM",
-      "value": 0,
-      "volume": 0
+      "value": 310010.01,
+      "volume": 1294
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 76.25,
+      "change": 0,
+      "changePct": 0,
+      "prevClose": 30020,
+      "price": 30020,
+      "ticker": "BNG",
+      "value": 30020,
+      "volume": 1
+    },
+    {
+      "change": 0,
+      "changePct": 0,
+      "prevClose": 78,
       "price": 78,
       "ticker": "TAND",
-      "value": 0,
-      "volume": 0
+      "value": 468,
+      "volume": 6
     },
     {
-      "change": null,
-      "changePct": null,
-      "prevClose": 74.95,
-      "price": 70.51,
+      "change": 4.420000000000002,
+      "changePct": 0.06268614380938886,
+      "prevClose": 70.51,
+      "price": 74.93,
       "ticker": "ITLS",
+      "value": 47230.47,
+      "volume": 630
+    },
+    {
+      "change": -0.009999999999999787,
+      "changePct": -0.001388888888888884,
+      "prevClose": 7.2,
+      "price": 7.19,
+      "ticker": "AMT",
+      "value": 11981.41,
+      "volume": 1684
+    },
+    {
+      "change": 12.870000000000005,
+      "changePct": 0.024424496612453384,
+      "prevClose": 526.93,
+      "price": 539.8,
+      "ticker": "QPAY",
+      "value": 8379065.36,
+      "volume": 15653
+    },
+    {
+      "change": 50,
+      "changePct": 0.0065402223675605775,
+      "prevClose": 7645,
+      "price": 7695,
+      "ticker": "AARD",
+      "value": 128632225,
+      "volume": 16994
+    },
+    {
+      "change": null,
+      "changePct": null,
+      "prevClose": 1338,
+      "price": 1357,
+      "ticker": "MFG",
       "value": 0,
       "volume": 0
     },
     {
       "change": null,
       "changePct": null,
-      "prevClose": 7.08,
-      "price": 7.2,
-      "ticker": "AMT",
+      "prevClose": 91.5,
+      "price": 93,
+      "ticker": "XOC",
+      "value": 0,
+      "volume": 0
+    },
+    {
+      "change": -0.010000000000005116,
+      "changePct": -0.0001086838387132083,
+      "prevClose": 92.01,
+      "price": 92,
+      "ticker": "OLL",
+      "value": 9384,
+      "volume": 102
+    },
+    {
+      "change": -2,
+      "changePct": -0.0004444444444444695,
+      "prevClose": 4500,
+      "price": 4498,
+      "ticker": "TNGR",
+      "value": 44975,
+      "volume": 10
+    },
+    {
+      "change": null,
+      "changePct": null,
+      "prevClose": 30080,
+      "price": 30500,
+      "ticker": "CNF",
       "value": 0,
       "volume": 0
     },
@@ -383,54 +545,18 @@
     {
       "change": null,
       "changePct": null,
-      "prevClose": 522.92,
-      "price": 526.93,
-      "ticker": "QPAY",
+      "prevClose": 4050,
+      "price": 4100,
+      "ticker": "AHH",
       "value": 0,
       "volume": 0
     },
     {
       "change": null,
       "changePct": null,
-      "prevClose": 30080,
-      "price": 30500,
-      "ticker": "CNF",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 7680,
-      "price": 7645,
-      "ticker": "AARD",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 1335,
-      "price": 1338,
-      "ticker": "MFG",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 93.9,
-      "price": 91.5,
-      "ticker": "XOC",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 92.1,
-      "price": 92.01,
-      "ticker": "OLL",
+      "prevClose": 3009,
+      "price": 3000,
+      "ticker": "UID",
       "value": 0,
       "volume": 0
     },
@@ -464,81 +590,9 @@
     {
       "change": null,
       "changePct": null,
-      "prevClose": 390,
-      "price": 390,
-      "ticker": "ADL",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 1782,
-      "price": 1700,
-      "ticker": "BAN",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 18400,
-      "price": 16000,
-      "ticker": "DAH",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 900,
-      "price": 900,
-      "ticker": "SHG",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 100,
-      "price": 100,
-      "ticker": "ETR",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 2500,
-      "price": 2550,
-      "ticker": "SHV",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
       "prevClose": 24940,
       "price": 23900,
       "ticker": "ERS",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 28000,
-      "price": 28000,
-      "ticker": "TCK",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 4400,
-      "price": 4500,
-      "ticker": "TNGR",
       "value": 0,
       "volume": 0
     },
@@ -554,36 +608,9 @@
     {
       "change": null,
       "changePct": null,
-      "prevClose": 30000,
-      "price": 30020,
-      "ticker": "BNG",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 9300,
-      "price": 8800,
-      "ticker": "MNH",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 70000,
-      "price": 70000,
-      "ticker": "GTL",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 70,
-      "price": 70,
-      "ticker": "HRL",
+      "prevClose": 48.92,
+      "price": 47.99,
+      "ticker": "HBO",
       "value": 0,
       "volume": 0
     },
@@ -608,27 +635,27 @@
     {
       "change": null,
       "changePct": null,
-      "prevClose": 160,
-      "price": 158.4,
-      "ticker": "AIG",
+      "prevClose": 9300,
+      "price": 8800,
+      "ticker": "MNH",
       "value": 0,
       "volume": 0
     },
     {
       "change": null,
       "changePct": null,
-      "prevClose": 48.92,
-      "price": 47.99,
-      "ticker": "HBO",
+      "prevClose": 70,
+      "price": 70,
+      "ticker": "HRL",
       "value": 0,
       "volume": 0
     },
     {
       "change": null,
       "changePct": null,
-      "prevClose": 5200,
-      "price": 5200,
-      "ticker": "AAR",
+      "prevClose": 70000,
+      "price": 70000,
+      "ticker": "GTL",
       "value": 0,
       "volume": 0
     },
@@ -644,9 +671,9 @@
     {
       "change": null,
       "changePct": null,
-      "prevClose": 4500,
-      "price": 4700,
-      "ticker": "EER",
+      "prevClose": 5200,
+      "price": 5200,
+      "ticker": "AAR",
       "value": 0,
       "volume": 0
     },
@@ -662,9 +689,9 @@
     {
       "change": null,
       "changePct": null,
-      "prevClose": 92000,
-      "price": 92000,
-      "ticker": "HRD",
+      "prevClose": 245,
+      "price": 280,
+      "ticker": "MSH",
       "value": 0,
       "volume": 0
     },
@@ -674,15 +701,6 @@
       "prevClose": 185,
       "price": 185,
       "ticker": "BBD",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 245,
-      "price": 280,
-      "ticker": "MSH",
       "value": 0,
       "volume": 0
     },
@@ -734,15 +752,6 @@
     {
       "change": null,
       "changePct": null,
-      "prevClose": 4310,
-      "price": 4300,
-      "ticker": "SOR",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
       "prevClose": 1976,
       "price": 2000,
       "ticker": "LOT",
@@ -761,6 +770,15 @@
     {
       "change": null,
       "changePct": null,
+      "prevClose": 4310,
+      "price": 4300,
+      "ticker": "SOR",
+      "value": 0,
+      "volume": 0
+    },
+    {
+      "change": null,
+      "changePct": null,
       "prevClose": 33000,
       "price": 34500,
       "ticker": "ATR",
@@ -773,15 +791,6 @@
       "prevClose": 815,
       "price": 693,
       "ticker": "BEU",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
-      "prevClose": 28,
-      "price": 28,
-      "ticker": "MRX",
       "value": 0,
       "volume": 0
     },
@@ -824,15 +833,6 @@
     {
       "change": null,
       "changePct": null,
-      "prevClose": 48,
-      "price": 48,
-      "ticker": "JLT",
-      "value": 0,
-      "volume": 0
-    },
-    {
-      "change": null,
-      "changePct": null,
       "prevClose": 72,
       "price": 61.2,
       "ticker": "MIB",
@@ -851,18 +851,18 @@
     {
       "change": null,
       "changePct": null,
-      "prevClose": 48200,
-      "price": 41000,
-      "ticker": "HSG",
+      "prevClose": 5800,
+      "price": 4931,
+      "ticker": "MDZ",
       "value": 0,
       "volume": 0
     },
     {
       "change": null,
       "changePct": null,
-      "prevClose": 5800,
-      "price": 4931,
-      "ticker": "MDZ",
+      "prevClose": 48200,
+      "price": 41000,
+      "ticker": "HSG",
       "value": 0,
       "volume": 0
     },
