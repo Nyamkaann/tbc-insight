@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T07:51:13.624Z",
+  "fetchedAt": "2026-12-14T15:19:06.170Z",
   "monthly": [
     {
       "coreYoy": null,
@@ -1423,6 +1423,14 @@
       "month": "2026-10",
       "ulaanbaatarYoy": 0.121,
       "yoy": 0.134,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.081,
+      "mom": 0.011,
+      "month": "2026-11",
+      "ulaanbaatarYoy": 0.129,
+      "yoy": 0.14,
       "ytd": null
     }
   ],
