@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T07:54:22.318Z",
+  "fetchedAt": "2026-12-16T01:26:41.816Z",
   "items": [
     {
       "category": "Санхүү тайлан",
@@ -17704,6 +17704,14 @@
       "date": "2026-12-03",
       "openMseId": 548,
       "ticker": "AIC"
+    },
+    {
+      "category": "Санхүү тайлан",
+      "categoryId": 9,
+      "company": "Стандарт проперти групп ХК",
+      "date": "2026-12-15",
+      "openMseId": 269,
+      "ticker": "BBD"
     }
   ],
   "source": "MSE Open System",

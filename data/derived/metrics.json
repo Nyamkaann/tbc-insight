@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-15",
-  "generatedAt": "2026-12-15T14:57:58.280Z",
+  "generatedAt": "2026-12-16T01:26:48.870Z",
   "rows": [
     {
       "avgValue30": null,
@@ -659,7 +659,7 @@
         "publishedAt": "2023-09-13",
         "ttm": "FY2022"
       },
-      "change1d": 0,
+      "change1d": null,
       "debtToEquity": 0.061785782429194455,
       "dividendYield": 0,
       "dps": 0,
@@ -1703,7 +1703,7 @@
         "publishedAt": null,
         "ttm": null
       },
-      "change1d": 0.1496138996138996,
+      "change1d": null,
       "debtToEquity": null,
       "dividendYield": null,
       "dps": null,
@@ -1991,7 +1991,7 @@
         "publishedAt": null,
         "ttm": null
       },
-      "change1d": 0,
+      "change1d": null,
       "debtToEquity": null,
       "dividendYield": null,
       "dps": null,
@@ -5735,7 +5735,7 @@
         "publishedAt": null,
         "ttm": null
       },
-      "change1d": -0.1497233748271093,
+      "change1d": null,
       "debtToEquity": null,
       "dividendYield": null,
       "dps": null,
