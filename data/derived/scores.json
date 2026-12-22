@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-21",
-  "generatedAt": "2026-12-22T02:01:40.130Z",
+  "asOf": "2026-12-22",
+  "generatedAt": "2026-12-22T12:53:58.243Z",
   "rows": [
     {
       "avgValue30": null,
@@ -50,7 +50,7 @@
         "momentum"
       ],
       "name": "Ард санхүүгийн нэгдэл ХК",
-      "price": 6780,
+      "price": 6800,
       "sector": "Санхүүгийн үйлчилгээ",
       "ticker": "AARD",
       "tradedDaysPct90": null
@@ -85,13 +85,13 @@
       "components": {
         "bookYield": 50,
         "dividendStability": 72.3,
-        "dividendYield": 83,
+        "dividendYield": 82.4,
         "earningsCv": 68.8,
         "earningsYield": 43.8,
         "roe": 53.3
       },
       "factors": {
-        "dividend": 77.7,
+        "dividend": 77.4,
         "liquidity": 0,
         "momentum": 0,
         "quality": 61.1,
@@ -102,7 +102,7 @@
         "momentum"
       ],
       "name": "Ард кредит ББСБ ХК",
-      "price": 100.31,
+      "price": 109.99,
       "sector": "ББСБ",
       "ticker": "ADB",
       "tradedDaysPct90": null
@@ -127,7 +127,7 @@
         "momentum"
       ],
       "name": "Адуун чулуун ХК",
-      "price": 371.77,
+      "price": 371,
       "sector": null,
       "ticker": "ADL",
       "tradedDaysPct90": null
@@ -187,13 +187,13 @@
       "components": {
         "bookYield": 68.8,
         "dividendStability": 74.2,
-        "dividendYield": 90.6,
+        "dividendYield": 91.2,
         "earningsCv": 31.3,
         "earningsYield": 37.5,
         "roe": 26.7
       },
       "factors": {
-        "dividend": 82.4,
+        "dividend": 82.7,
         "liquidity": 0,
         "momentum": 0,
         "quality": 29,
@@ -204,7 +204,7 @@
         "momentum"
       ],
       "name": "Ард Даатгал ХК",
-      "price": 692.58,
+      "price": 695.75,
       "sector": "Даатгал",
       "ticker": "AIC",
       "tradedDaysPct90": null
@@ -229,7 +229,7 @@
         "momentum"
       ],
       "name": "Ард инвестмент групп ХК",
-      "price": 150.05,
+      "price": 150,
       "sector": null,
       "ticker": "AIG",
       "tradedDaysPct90": null
@@ -384,7 +384,7 @@
         "momentum"
       ],
       "name": "АПУ ХК",
-      "price": 1072,
+      "price": 1065,
       "sector": "Хүнс, ундаа",
       "ticker": "APU",
       "tradedDaysPct90": null
@@ -485,7 +485,7 @@
         "momentum"
       ],
       "name": "Багануур ХК",
-      "price": 1700,
+      "price": 1629,
       "sector": null,
       "ticker": "BAN",
       "tradedDaysPct90": null
@@ -588,7 +588,7 @@
         "momentum"
       ],
       "name": "Би ди сек ХК",
-      "price": 1470,
+      "price": 1450,
       "sector": "Санхүүгийн үйлчилгээ",
       "ticker": "BDS",
       "tradedDaysPct90": null
@@ -896,7 +896,7 @@
         "momentum"
       ],
       "name": "Богд Даатгал ХК",
-      "price": 110.37,
+      "price": 109.99,
       "sector": null,
       "ticker": "BODI",
       "tradedDaysPct90": null
@@ -1127,7 +1127,7 @@
         "momentum"
       ],
       "name": "Крипто Үндэстэн ХК",
-      "price": 25520,
+      "price": 25560,
       "sector": null,
       "ticker": "CNF",
       "tradedDaysPct90": null
@@ -1152,7 +1152,7 @@
         "momentum"
       ],
       "name": "Премиум Нэксус ХК",
-      "price": 272.37,
+      "price": 273.4,
       "sector": null,
       "ticker": "CUMN",
       "tradedDaysPct90": null
@@ -1183,15 +1183,14 @@
       "tradedDaysPct90": null
     },
     {
-      "avgValue30": 0,
+      "avgValue30": null,
       "components": {
-        "avgValue30": 50,
         "dividendStability": 34,
         "dividendYield": 36.8
       },
       "factors": {
         "dividend": 35.4,
-        "liquidity": 50,
+        "liquidity": 0,
         "momentum": 0,
         "quality": 0,
         "value": 0
@@ -1199,10 +1198,11 @@
       "missing": [
         "value",
         "quality",
+        "liquidity",
         "momentum"
       ],
       "name": "Дархан гурил тэжээл ХК",
-      "price": 4500,
+      "price": 4000,
       "sector": null,
       "ticker": "DAR",
       "tradedDaysPct90": null
@@ -1430,7 +1430,7 @@
         "momentum"
       ],
       "name": "Эрдэнэ Ресурс Девелопмент Корпорэйшн",
-      "price": 16180,
+      "price": 16300,
       "sector": null,
       "ticker": "ERDN",
       "tradedDaysPct90": null
@@ -1482,7 +1482,7 @@
         "momentum"
       ],
       "name": "Э-Транс ложистикс XК",
-      "price": 99.99,
+      "price": 97.98,
       "sector": null,
       "ticker": "ETR",
       "tradedDaysPct90": null
@@ -1507,7 +1507,7 @@
         "momentum"
       ],
       "name": "Газар Шим Үйлдвэр ХК",
-      "price": 32.22,
+      "price": 33,
       "sector": null,
       "ticker": "GAZR",
       "tradedDaysPct90": null
@@ -1557,7 +1557,7 @@
         "momentum"
       ],
       "name": "Говь ХК",
-      "price": 295.43,
+      "price": 293.3,
       "sector": "Хөнгөн үйлдвэр",
       "ticker": "GOV",
       "tradedDaysPct90": null
@@ -1690,15 +1690,14 @@
       "tradedDaysPct90": 0
     },
     {
-      "avgValue30": 0,
+      "avgValue30": null,
       "components": {
-        "avgValue30": 50,
         "dividendStability": 34,
         "dividendYield": 36.8
       },
       "factors": {
         "dividend": 35.4,
-        "liquidity": 50,
+        "liquidity": 0,
         "momentum": 0,
         "quality": 0,
         "value": 0
@@ -1706,10 +1705,11 @@
       "missing": [
         "value",
         "quality",
+        "liquidity",
         "momentum"
       ],
       "name": "Хүннү менежмент ХК",
-      "price": 3069,
+      "price": 3529,
       "sector": null,
       "ticker": "HBZ",
       "tradedDaysPct90": null
@@ -2117,7 +2117,7 @@
         "momentum"
       ],
       "name": "Инвескор ББСБ ХК",
-      "price": 839.08,
+      "price": 928.13,
       "sector": "ББСБ",
       "ticker": "INV",
       "tradedDaysPct90": null
@@ -2142,7 +2142,7 @@
         "momentum"
       ],
       "name": "Айтүүлс ХК",
-      "price": 72.29,
+      "price": 71.28,
       "sector": null,
       "ticker": "ITLS",
       "tradedDaysPct90": null
@@ -2295,7 +2295,7 @@
         "momentum"
       ],
       "name": "Хаан банк ХК",
-      "price": 2471,
+      "price": 2483,
       "sector": "Банк",
       "ticker": "KHAN",
       "tradedDaysPct90": null
@@ -2348,7 +2348,7 @@
         "momentum"
       ],
       "name": "ЛэндМН ББСБ ХК",
-      "price": 180.96,
+      "price": 182.62,
       "sector": "ББСБ",
       "ticker": "LEND",
       "tradedDaysPct90": null
@@ -2398,7 +2398,7 @@
         "momentum"
       ],
       "name": "Булигаар ХК",
-      "price": 17.48,
+      "price": 17,
       "sector": null,
       "ticker": "MBG",
       "tradedDaysPct90": null
@@ -2423,7 +2423,7 @@
         "momentum"
       ],
       "name": "Монгол Базальт ХК",
-      "price": 158.42,
+      "price": 158.56,
       "sector": null,
       "ticker": "MBW",
       "tradedDaysPct90": null
@@ -2450,7 +2450,7 @@
         "momentum"
       ],
       "name": "Монголын цахилгаан холбоо ХК",
-      "price": 743.33,
+      "price": 713,
       "sector": "Харилцаа холбоо",
       "ticker": "MCH",
       "tradedDaysPct90": null
@@ -2525,7 +2525,7 @@
         "momentum"
       ],
       "name": "Монгол дизель ХК",
-      "price": 4931,
+      "price": 4900,
       "sector": null,
       "ticker": "MDZ",
       "tradedDaysPct90": null
@@ -2550,7 +2550,7 @@
         "momentum"
       ],
       "name": "Монос хүнс ХК",
-      "price": 76.23,
+      "price": 77.03,
       "sector": null,
       "ticker": "MFC",
       "tradedDaysPct90": null
@@ -2575,7 +2575,7 @@
         "momentum"
       ],
       "name": "Мандал Ирээдүйн Өсөлт",
-      "price": 1363,
+      "price": 1370,
       "sector": null,
       "ticker": "MFG",
       "tradedDaysPct90": null
@@ -2600,7 +2600,7 @@
         "momentum"
       ],
       "name": "Эм Жи Эл Акуа ХК",
-      "price": 290.7,
+      "price": 280,
       "sector": null,
       "ticker": "MGLA",
       "tradedDaysPct90": null
@@ -2650,7 +2650,7 @@
         "momentum"
       ],
       "name": "Материалимпекс ХК",
-      "price": 7500,
+      "price": 8495,
       "sector": null,
       "ticker": "MIE",
       "tradedDaysPct90": null
@@ -2700,7 +2700,7 @@
         "momentum"
       ],
       "name": "Монложистикс Холдинг ХК",
-      "price": 180.03,
+      "price": 181,
       "sector": null,
       "ticker": "MLG",
       "tradedDaysPct90": null
@@ -2776,7 +2776,7 @@
         "momentum"
       ],
       "name": "Мандал Даатгал ХК",
-      "price": 94.89,
+      "price": 94.06,
       "sector": null,
       "ticker": "MNDL",
       "tradedDaysPct90": null
@@ -2879,7 +2879,7 @@
         "momentum"
       ],
       "name": "Монноос ХК",
-      "price": 14000,
+      "price": 13000,
       "sector": null,
       "ticker": "MNS",
       "tradedDaysPct90": null
@@ -2982,7 +2982,7 @@
         "momentum"
       ],
       "name": "Монголын хөрөнгийн бирж ХК",
-      "price": 415,
+      "price": 414.61,
       "sector": "Санхүүгийн үйлчилгээ",
       "ticker": "MSE",
       "tradedDaysPct90": null
@@ -3057,7 +3057,7 @@
         "momentum"
       ],
       "name": "Дархан нэхий ХК",
-      "price": 19.18,
+      "price": 19.56,
       "sector": null,
       "ticker": "NEH",
       "tradedDaysPct90": null
@@ -3261,7 +3261,7 @@
         "momentum"
       ],
       "name": "Инновэйшн инвестмент ХК",
-      "price": 547.44,
+      "price": 549.1,
       "sector": null,
       "ticker": "QPAY",
       "tradedDaysPct90": null
@@ -3286,7 +3286,7 @@
         "momentum"
       ],
       "name": "Ремикон ХК",
-      "price": 39.13,
+      "price": 39.84,
       "sector": null,
       "ticker": "RMC",
       "tradedDaysPct90": null
@@ -3336,7 +3336,7 @@
         "momentum"
       ],
       "name": "Сэндли ББСБ ХК",
-      "price": 150,
+      "price": 149,
       "sector": null,
       "ticker": "SEND",
       "tradedDaysPct90": null
@@ -3361,7 +3361,7 @@
         "momentum"
       ],
       "name": "Шарын гол ХК",
-      "price": 850.18,
+      "price": 851,
       "sector": null,
       "ticker": "SHG",
       "tradedDaysPct90": null
@@ -3436,7 +3436,7 @@
         "momentum"
       ],
       "name": "Жидакс ХК",
-      "price": 1050,
+      "price": 1100,
       "sector": null,
       "ticker": "SOH",
       "tradedDaysPct90": null
@@ -3566,7 +3566,7 @@
         "momentum"
       ],
       "name": "Сүү ХК",
-      "price": 606.43,
+      "price": 608.11,
       "sector": "Хүнс, ундаа",
       "ticker": "SUU",
       "tradedDaysPct90": null
@@ -3697,7 +3697,7 @@
         "momentum"
       ],
       "name": "Талх чихэр ХК",
-      "price": 30000,
+      "price": 28380,
       "sector": "Хүнс, ундаа",
       "ticker": "TCK",
       "tradedDaysPct90": null
@@ -3706,10 +3706,10 @@
       "avgValue30": null,
       "components": {
         "dividendStability": 76.4,
-        "dividendYield": 91.2
+        "dividendYield": 90.6
       },
       "factors": {
-        "dividend": 83.8,
+        "dividend": 83.5,
         "liquidity": 0,
         "momentum": 0,
         "quality": 0,
@@ -3722,7 +3722,7 @@
         "momentum"
       ],
       "name": "Худалдаа Хөгжлийн банк",
-      "price": 11770,
+      "price": 12070,
       "sector": "Банк",
       "ticker": "TDB",
       "tradedDaysPct90": null
@@ -3731,10 +3731,10 @@
       "avgValue30": null,
       "components": {
         "dividendStability": 84,
-        "dividendYield": 82.4
+        "dividendYield": 83
       },
       "factors": {
-        "dividend": 83.2,
+        "dividend": 83.5,
         "liquidity": 0,
         "momentum": 0,
         "quality": 0,
@@ -3797,7 +3797,7 @@
         "momentum"
       ],
       "name": "Тэнгэр Даатгал ХК",
-      "price": 814.43,
+      "price": 821.28,
       "sector": null,
       "ticker": "TGI",
       "tradedDaysPct90": null
@@ -3901,7 +3901,7 @@
         "momentum"
       ],
       "name": "Таван толгой ХК",
-      "price": 60150,
+      "price": 59800,
       "sector": "Уул уурхай",
       "ticker": "TTL",
       "tradedDaysPct90": null
@@ -3926,7 +3926,7 @@
         "momentum"
       ],
       "name": "Түмэн шувуут ХК",
-      "price": 480,
+      "price": 497.13,
       "sector": null,
       "ticker": "TUM",
       "tradedDaysPct90": null
@@ -4051,7 +4051,7 @@
         "momentum"
       ],
       "name": "Улсын их дэлгүүр ХК",
-      "price": 2974,
+      "price": 2903,
       "sector": "Худалдаа",
       "ticker": "UID",
       "tradedDaysPct90": null
@@ -4177,7 +4177,7 @@
         "momentum"
       ],
       "name": "Үндэсний хувьчлалын сан",
-      "price": 93.98,
+      "price": 93,
       "sector": null,
       "ticker": "XOC",
       "tradedDaysPct90": null
