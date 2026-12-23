@@ -1,10 +1,22 @@
 {
-  "bars": [],
-  "fetchedAt": "2026-12-07T08:15:32.965Z",
+  "bars": [
+    {
+      "c": 200,
+      "d": "2026-12-23",
+      "h": 200,
+      "l": 200,
+      "o": 200,
+      "pc": 185,
+      "v": 3,
+      "val": 600
+    }
+  ],
+  "fetchedAt": "2026-12-23T12:34:12.351Z",
   "historyStart": "2026-12-07",
   "lastClose": {
-    "c": 185,
-    "d": "2026-12-01"
+    "c": 200,
+    "d": "2026-12-23",
+    "prev": 185
   },
   "source": "Marketinfo.mn (MSE арилжаа)",
   "sourceUrl": "https://marketinfo.mn",
