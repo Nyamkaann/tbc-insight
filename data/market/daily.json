@@ -108673,9 +108673,57 @@
         "value": 69059.17
       },
       "totalTurnover": 14597569012
+    },
+    {
+      "date": "2026-12-25",
+      "equity": {
+        "advancers": 27,
+        "companies": 56,
+        "decliners": 15,
+        "turnover": 627810157,
+        "unchanged": 14,
+        "volume": 802166
+      },
+      "gainers": [
+        {
+          "changePct": 0.1474,
+          "ticker": "MDR"
+        },
+        {
+          "changePct": 0.071,
+          "ticker": "ITLS"
+        },
+        {
+          "changePct": 0.0653,
+          "ticker": "BUK"
+        }
+      ],
+      "losers": [
+        {
+          "changePct": -0.0844,
+          "ticker": "CNF"
+        },
+        {
+          "changePct": -0.0614,
+          "ticker": "MMX"
+        },
+        {
+          "changePct": -0.0392,
+          "ticker": "BDL"
+        }
+      ],
+      "marketCap": 17776867798825,
+      "mseAll": null,
+      "publishedAt": "2026-12-25",
+      "sourceUrl": "https://mse.mn/news/12-dugaar-saryn-25-nii-odriin-ariljaany-medee",
+      "top20": {
+        "changePct": -0.0001,
+        "value": 69054.56
+      },
+      "totalTurnover": 14127449443
     }
   ],
-  "fetchedAt": "2026-12-24T12:42:47.540Z",
+  "fetchedAt": "2026-12-25T12:29:37.016Z",
   "source": "Монголын хөрөнгийн бирж",
   "sourceUrl": "https://mse.mn/sitemap.xml"
 }
