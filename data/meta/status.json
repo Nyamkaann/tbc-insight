@@ -114,25 +114,25 @@
       }
     },
     "weekly": {
-      "lastRun": "2026-12-21T06:55:59.996Z",
-      "lastSuccess": "2026-12-21T06:55:59.996Z",
+      "lastRun": "2026-12-28T07:46:33.101Z",
+      "lastSuccess": "2026-12-28T07:46:33.101Z",
       "ok": true,
       "sources": {
         "depositRate": {
-          "at": "2026-12-21T06:55:58.740Z",
-          "changed": true,
+          "at": "2026-12-28T07:46:31.769Z",
+          "changed": false,
           "ok": true,
           "records": 143
         },
         "inflation": {
-          "at": "2026-12-21T06:55:58.260Z",
+          "at": "2026-12-28T07:46:31.227Z",
           "changed": false,
           "ok": true,
           "records": 179
         },
         "policyRate": {
-          "at": "2026-12-21T06:55:57.277Z",
-          "changed": true,
+          "at": "2026-12-28T07:46:30.214Z",
+          "changed": false,
           "ok": true,
           "records": 53
         }
