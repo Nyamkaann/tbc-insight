@@ -31,12 +31,11 @@
       "val": 126.04
     }
   ],
-  "fetchedAt": "2026-12-28T14:42:40.450Z",
+  "fetchedAt": "2026-12-30T01:16:09.003Z",
   "historyStart": "2026-12-07",
   "lastClose": {
     "c": 31.51,
-    "d": "2026-12-28",
-    "prev": 31.5
+    "d": "2026-12-28"
   },
   "source": "Marketinfo.mn (MSE арилжаа)",
   "sourceUrl": "https://marketinfo.mn",
