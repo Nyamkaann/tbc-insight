@@ -119,13 +119,24 @@
       "pc": 93,
       "v": 5,
       "val": 465
+    },
+    {
+      "c": 93,
+      "d": "2026-12-30",
+      "h": 93,
+      "l": 93,
+      "o": 93,
+      "pc": 93,
+      "v": 53,
+      "val": 4929
     }
   ],
-  "fetchedAt": "2026-12-28T14:42:40.450Z",
+  "fetchedAt": "2026-12-30T13:00:43.946Z",
   "historyStart": "2026-12-07",
   "lastClose": {
     "c": 93,
-    "d": "2026-12-25"
+    "d": "2026-12-30",
+    "prev": 93
   },
   "source": "Marketinfo.mn (MSE арилжаа)",
   "sourceUrl": "https://marketinfo.mn",
