@@ -108817,9 +108817,57 @@
         "value": 70573.22
       },
       "totalTurnover": 25837289768
+    },
+    {
+      "date": "2026-12-31",
+      "equity": {
+        "advancers": 23,
+        "companies": 54,
+        "decliners": 20,
+        "turnover": 4812954675,
+        "unchanged": 11,
+        "volume": 3182321
+      },
+      "gainers": [
+        {
+          "changePct": 0.1498,
+          "ticker": "SIL"
+        },
+        {
+          "changePct": 0.1479,
+          "ticker": "TNGR"
+        },
+        {
+          "changePct": 0.1317,
+          "ticker": "AIG"
+        }
+      ],
+      "losers": [
+        {
+          "changePct": -0.075,
+          "ticker": "MNP"
+        },
+        {
+          "changePct": -0.0406,
+          "ticker": "ATR"
+        },
+        {
+          "changePct": -0.0154,
+          "ticker": "AMT"
+        }
+      ],
+      "marketCap": 18317411732885,
+      "mseAll": null,
+      "publishedAt": "2026-12-31",
+      "sourceUrl": "https://mse.mn/news/12-dugaar-saryn-31-ny-odriin-ariljaany-medee",
+      "top20": {
+        "changePct": 0.0107,
+        "value": 71327.56
+      },
+      "totalTurnover": 5604446847
     }
   ],
-  "fetchedAt": "2026-12-30T13:00:43.740Z",
+  "fetchedAt": "2026-12-31T13:21:37.035Z",
   "source": "Монголын хөрөнгийн бирж",
   "sourceUrl": "https://mse.mn/sitemap.xml"
 }
